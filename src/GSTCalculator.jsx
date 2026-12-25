@@ -16,6 +16,8 @@ export default function GSTCalculator() {
     seoH1 = "Reverse GST Calculator";
   } else if (keyword === "18-percent-gst-calculator") {
     seoH1 = "18% GST Calculator";
+  } else if (keyword === "5-percent-gst-calculator") {
+    seoH1 = "5% GST Calculator";
   } else if (keyword === "gst-calculator-for-freelancers") {
     seoH1 = "Freelance GST Calculator";
   } else if (keyword === "inclusive-exclusive-gst-calculator") {
@@ -23,7 +25,7 @@ export default function GSTCalculator() {
   }
 
   const [amount, setAmount] = useState("");
-  const [gstRate, setGstRate] = useState(keyword === "18-percent-gst-calculator" ? 18 : 18);
+  const [gstRate, setGstRate] = useState(keyword === "5-percent-gst-calculator" ? 5 : 18);
   const [customRate, setCustomRate] = useState("");
   const [isCustom, setIsCustom] = useState(false);
   const [cessRate, setCessRate] = useState(0);
@@ -31,6 +33,7 @@ export default function GSTCalculator() {
   const [transactionType, setTransactionType] = useState("intra");
   const [roundOff, setRoundOff] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [history, setHistory] = useState([]);
   const [preset, setPreset] = useState(null);
 
@@ -38,6 +41,28 @@ export default function GSTCalculator() {
 
   // Client-side DOM modifications removed. Metadata and JSON-LD
   // are exclusively handled by the server component in page.jsx.
+
+  // Hydrate from shareable URL query params (?amount=&rate=&type=&supply=)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qAmount = params.get("amount");
+    const qRate = params.get("rate");
+    const qType = params.get("type");
+    const qSupply = params.get("supply");
+    if (qAmount !== null && qAmount !== "" && Number(qAmount) >= 0) setAmount(qAmount);
+    if (qRate !== null && qRate !== "" && !isNaN(Number(qRate))) {
+      const r = Number(qRate);
+      if ([0, 0.25, 1.5, 3, 5, 12, 18, 28, 40].includes(r)) {
+        setGstRate(r);
+        setIsCustom(false);
+      } else if (r >= 0 && r <= 100) {
+        setIsCustom(true);
+        setCustomRate(String(r));
+      }
+    }
+    if (qType === "inclusive" || qType === "exclusive") setType(qType);
+    if (qSupply === "intra" || qSupply === "inter") setTransactionType(qSupply);
+  }, []);
 
   // Save to Local Storage
   useEffect(() => {
@@ -646,6 +671,30 @@ export default function GSTCalculator() {
                 🗑 Clear All
               </button>
             </div>
+
+            <button
+              onClick={() => {
+                const url = new URL(window.location.href);
+                url.search = "";
+                if (amount) url.searchParams.set("amount", amount);
+                url.searchParams.set("rate", String(isNaN(activeRate) ? gstRate : activeRate));
+                url.searchParams.set("type", type);
+                url.searchParams.set("supply", transactionType);
+                navigator.clipboard?.writeText(url.toString());
+                setLinkCopied(true);
+                setTimeout(() => setLinkCopied(false), 2000);
+              }}
+              className="interactive-btn"
+              style={{
+                width: "100%", marginTop: "12px", padding: "14px",
+                background: linkCopied ? "rgba(16,185,129,0.12)" : "var(--glass-bg)",
+                border: `1px solid ${linkCopied ? "rgba(16,185,129,0.4)" : "var(--border-color)"}`,
+                borderRadius: "14px", color: linkCopied ? "#10b981" : "var(--text-primary)",
+                fontSize: "14px", fontWeight: "600", cursor: "pointer",
+                display: "flex", alignItems: "center", justifyContent: "center", gap: "8px"
+              }}>
+              {linkCopied ? "✓ Shareable Link Copied!" : "🔗 Copy Shareable Calculation Link"}
+            </button>
 
             {/* Bridge to Free Invoice Generator */}
             <div style={{ marginTop: "24px", textAlign: "center", background: "rgba(0,118,255,0.05)", border: "1px dashed rgba(56,189,248,0.25)", borderRadius: "16px", padding: "18px" }}>

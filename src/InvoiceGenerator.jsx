@@ -43,6 +43,7 @@ export default function InvoiceGenerator() {
   const [currency, setCurrency] = useState("INR");
   const [isExportLUT, setIsExportLUT] = useState(false);
   const [lutArn, setLutArn] = useState("");
+  const [showAttribution, setShowAttribution] = useState(true);
   const [savedClients, setSavedClients] = useState([]);
   const [selectedClientId, setSelectedClientId] = useState("");
   const [saveNotification, setSaveNotification] = useState("");
@@ -841,6 +842,10 @@ export default function InvoiceGenerator() {
                   <input id="signatory-name" aria-describedby="signatory-help" value={invoice.signatoryName} onChange={e => setInvoice({...invoice, signatoryName: e.target.value})} style={inp}/>
                   <div id="signatory-help" style={{ fontSize: "11px", color: "var(--text-secondary)", marginTop: "4px" }}>A typed name is not a digital signature. Sign or digitally sign the invoice separately where required.</div>
                 </div>
+                <label style={{ display: "flex", alignItems: "center", gap: "8px", marginTop: "14px", fontSize: "12px", color: "var(--text-secondary)", cursor: "pointer" }}>
+                  <input type="checkbox" checked={showAttribution} onChange={e => setShowAttribution(e.target.checked)} style={{ width: "15px", height: "15px", cursor: "pointer" }} />
+                  Show subtle &ldquo;Generated free on KaroTools.in&rdquo; footer
+                </label>
               </div>
             </div>
 
@@ -1070,6 +1075,12 @@ export default function InvoiceGenerator() {
                   <div style={{ fontSize: "12px", color: "var(--bg-tertiary)", fontWeight: "700" }}>Authorised Signatory</div>
                   <div style={{ fontSize: "10px", color: "var(--text-secondary)" }}>For {seller.name || "Company Name"}</div>
                 </div>
+
+                {showAttribution && (
+                  <div style={{ position: "absolute", bottom: "12mm", left: "20mm", fontSize: "10px", color: "#94a3b8" }}>
+                    Generated free on <span style={{ color: "#0076ff", fontWeight: "600" }}>KaroTools.in</span>
+                  </div>
+                )}
 
                 </div>
               </div>

@@ -286,7 +286,7 @@ export default function GSTCalculator() {
         }
 
         .gradient-text {
-          background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
+          background: var(--hero-highlight);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -355,8 +355,8 @@ export default function GSTCalculator() {
                   style={{
                     padding: "16px", borderRadius: "14px", border: "1px solid",
                     borderColor: !isCustom && gstRate === rate ? "#0076ff" : "var(--glass-border)",
-                    background: !isCustom && gstRate === rate ? "linear-gradient(135deg, rgba(0,118,255, 0.2), rgba(0,198,255, 0.1))" : "var(--glass-bg)",
-                    color: !isCustom && gstRate === rate ? "#bae6fd" : "var(--text-secondary)",
+                    background: !isCustom && gstRate === rate ? "rgba(0,118,255, 0.16)" : "var(--glass-bg)",
+                    color: !isCustom && gstRate === rate ? "var(--text-primary)" : "var(--text-secondary)",
                     fontWeight: "700", cursor: "pointer", fontSize: "16px",
                     boxShadow: !isCustom && gstRate === rate ? "0 4px 16px rgba(0,118,255, 0.2), inset 0 1px 1px var(--border-color)" : "none"
                   }}>
@@ -369,8 +369,8 @@ export default function GSTCalculator() {
                 style={{
                   padding: "16px", borderRadius: "14px", border: "1px solid",
                   borderColor: isCustom ? "#0076ff" : "var(--glass-border)",
-                  background: isCustom ? "linear-gradient(135deg, rgba(0,118,255, 0.2), rgba(0,198,255, 0.1))" : "var(--glass-bg)",
-                  color: isCustom ? "#bae6fd" : "var(--text-secondary)",
+                  background: isCustom ? "rgba(0,118,255, 0.16)" : "var(--glass-bg)",
+                  color: isCustom ? "var(--text-primary)" : "var(--text-secondary)",
                   fontWeight: "700", cursor: "pointer", fontSize: "15px",
                   boxShadow: isCustom ? "0 4px 16px rgba(0,118,255, 0.2), inset 0 1px 1px var(--border-color)" : "none"
                 }}>

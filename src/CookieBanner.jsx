@@ -22,30 +22,30 @@ export default function CookieBanner() {
   return (
     <div style={{
       position: "fixed",
-      bottom: "20px",
-      left: "20px",
-      right: "20px",
-      maxWidth: "600px",
-      margin: "0 auto",
-      background: "rgba(15, 23, 42, 0.95)",
-      backdropFilter: "blur(10px)",
-      border: "1px solid rgba(255, 255, 255, 0.1)",
+      bottom: "16px",
+      right: "16px",
+      left: "16px",
+      maxWidth: "380px",
+      marginLeft: "auto",
+      background: "var(--bg-secondary)",
+      backdropFilter: "blur(12px)",
+      border: "1px solid var(--card-border)",
       borderRadius: "16px",
-      padding: "20px",
+      padding: "16px",
       display: "flex",
       flexDirection: "column",
-      gap: "16px",
+      gap: "12px",
       zIndex: 9999,
-      boxShadow: "0 20px 40px -10px rgba(0,0,0,0.5)",
+      boxShadow: "0 20px 40px -10px rgba(0,0,0,0.35)",
       fontFamily: "'DM Sans', sans-serif"
     }}>
-      <div style={{ display: "flex", gap: "16px", alignItems: "flex-start" }}>
-        <div style={{ fontSize: "24px" }}>🍪</div>
+      <div style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+        <div style={{ fontSize: "20px" }}>🍪</div>
         <div>
-          <h3 style={{ margin: "0 0 8px 0", color: "var(--text-primary)", fontSize: "16px", fontWeight: "700" }}>We value your privacy</h3>
-          <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "14px", lineHeight: "1.5" }}>
-            We use cookies to enhance your browsing experience, serve personalized ads, and analyze our traffic. By clicking "Accept All", you consent to our use of cookies.
-            Read our <Link href="/privacy-policy" style={{ color: "#38bdf8", textDecoration: "none" }}>Privacy Policy</Link> for more information.
+          <h3 style={{ margin: "0 0 6px 0", color: "var(--text-primary)", fontSize: "15px", fontWeight: "700" }}>We value your privacy</h3>
+          <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "13px", lineHeight: "1.5" }}>
+            We use cookies to enhance your browsing experience and analyze traffic. By clicking "Accept All", you consent to our use of cookies.{" "}
+            <Link href="/privacy-policy" style={{ color: "#0284c7", textDecoration: "underline" }}>Privacy Policy</Link>.
           </p>
         </div>
       </div>

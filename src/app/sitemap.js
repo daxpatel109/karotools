@@ -20,6 +20,8 @@ export default function sitemap() {
     { path: "/fire-calculator", priority: 0.8, freq: "monthly" },
     { path: "/sip-calculator", priority: 0.8, freq: "monthly" },
     { path: "/upwork-fiverr-fee-calculator-india", priority: 0.9, freq: "monthly" },
+    { path: "/tools/tax-calendar-india-2026", priority: 0.8, freq: "monthly" },
+    { path: "/author/dax-patel", priority: 0.6, freq: "monthly" },
     { path: "/about", priority: 0.6, freq: "monthly" },
     { path: "/methodology", priority: 0.6, freq: "monthly" },
     { path: "/sources", priority: 0.6, freq: "monthly" },

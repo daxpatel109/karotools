@@ -1,5 +1,7 @@
 import { generateMetadata } from "../../../lib/seo";
 import { SchemaScript, generateArticleSchema, generateBreadcrumbSchema } from "../../../lib/schema";
+import Navbar from "../../../components/Navbar";
+import Link from "next/link";
 
 export const metadata = generateMetadata({
   title: "GST State Codes List India (01 to 38) | Complete Reference",
@@ -11,6 +13,7 @@ export const metadata = generateMetadata({
 export default function Page({ children }) {
   return (
     <div style={{ background: "var(--bg-primary)", minHeight: "100vh" }}>
+      <Navbar />
       <article style={{ maxWidth: "820px", margin: "0 auto", padding: "60px 24px 100px", color: "var(--text-primary)", fontFamily: "'DM Sans', sans-serif" }}>
         
         <div style={{ marginBottom: "40px", textAlign: "center" }}>

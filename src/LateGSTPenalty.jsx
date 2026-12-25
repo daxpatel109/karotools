@@ -117,7 +117,7 @@ export default function LateGSTPenalty() {
           <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "72px", height: "72px", borderRadius: "24px", background: "linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(239, 68, 68, 0.02))", border: "1px solid rgba(239, 68, 68, 0.2)", marginBottom: "20px" }}>
             <span style={{ fontSize: "36px" }}>⚠️</span>
           </div>
-          <h1 style={{ fontSize: "42px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "12px", background: "linear-gradient(135deg, #ffffff 0%, #fca5a5 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", letterSpacing: "-0.02em" }}>Late GST Penalty</h1>
+          <h1 style={{ fontSize: "42px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "12px", color: "var(--text-primary)", letterSpacing: "-0.02em" }}>Late GST Penalty</h1>
           <p style={{ color: "var(--text-secondary)", fontSize: "16px" }}>Calculate late fees (₹50/day) & 18% interest instantly</p>
         </div>
 
@@ -146,10 +146,10 @@ export default function LateGSTPenalty() {
           <div style={{ marginBottom: "32px" }}>
             <label id="return-type-label" style={{ display: "block", fontWeight: "700", color: "var(--text-primary)", marginBottom: "12px", fontSize: "13px", letterSpacing: "0.1em", textTransform: "uppercase" }}>Return Type</label>
             <div role="radiogroup" aria-labelledby="return-type-label" style={{ display: "flex", background: "var(--glass-bg)", borderRadius: "16px", padding: "6px", border: "1px solid var(--glass-border)" }}>
-              <button role="radio" aria-checked={!isNil} onClick={() => setIsNil(false)} style={{ flex: 1, padding: "14px", background: !isNil ? "linear-gradient(135deg, var(--border-color), var(--glass-bg))" : "transparent", border: "none", borderRadius: "12px", color: !isNil ? "#fff" : "var(--text-secondary)", fontWeight: "700", fontSize: "15px", cursor: "pointer", transition: "all 0.3s", boxShadow: !isNil ? "0 4px 12px rgba(0,0,0,0.1)" : "none" }}>
+              <button role="radio" aria-checked={!isNil} onClick={() => setIsNil(false)} style={{ flex: 1, padding: "14px", background: !isNil ? "var(--card-bg)" : "transparent", border: !isNil ? "1px solid var(--card-border)" : "1px solid transparent", borderRadius: "12px", color: !isNil ? "var(--text-primary)" : "var(--text-secondary)", fontWeight: "700", fontSize: "15px", cursor: "pointer", transition: "all 0.3s", boxShadow: !isNil ? "0 4px 12px rgba(0,0,0,0.1)" : "none" }}>
                 Normal Return (₹50/day)
               </button>
-              <button role="radio" aria-checked={isNil} onClick={() => setIsNil(true)} style={{ flex: 1, padding: "14px", background: isNil ? "linear-gradient(135deg, var(--border-color), var(--glass-bg))" : "transparent", border: "none", borderRadius: "12px", color: isNil ? "#fff" : "var(--text-secondary)", fontWeight: "700", fontSize: "15px", cursor: "pointer", transition: "all 0.3s", boxShadow: isNil ? "0 4px 12px rgba(0,0,0,0.1)" : "none" }}>
+              <button role="radio" aria-checked={isNil} onClick={() => setIsNil(true)} style={{ flex: 1, padding: "14px", background: isNil ? "var(--card-bg)" : "transparent", border: isNil ? "1px solid var(--card-border)" : "1px solid transparent", borderRadius: "12px", color: isNil ? "var(--text-primary)" : "var(--text-secondary)", fontWeight: "700", fontSize: "15px", cursor: "pointer", transition: "all 0.3s", boxShadow: isNil ? "0 4px 12px rgba(0,0,0,0.1)" : "none" }}>
                 Nil Return (₹20/day)
               </button>
             </div>

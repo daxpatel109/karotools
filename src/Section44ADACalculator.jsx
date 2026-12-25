@@ -25,30 +25,33 @@ export default function Section44ADACalculator() {
     if (!meta) { meta = document.createElement('meta'); meta.name = "description"; document.head.appendChild(meta); }
     meta.content = "Compare Section 44ADA vs Normal Tax Regime side-by-side. Calculate your estimated income tax and find out which tax scheme saves you more money.";
 
-    // Software App & FAQ Schema for SEO
-    const schemaScript = document.createElement('script');
-    schemaScript.type = 'application/ld+json';
-    schemaScript.innerHTML = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "SoftwareApplication",
-          "name": "Freelance Tax Calculator (Section 44ADA vs Normal)",
-          "applicationCategory": "BusinessApplication",
-          "operatingSystem": "WebBrowser",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-          "description": "Calculate and compare estimated income tax for Indian freelancers under Section 44ADA (Presumptive) and Normal Taxation using the New Tax Regime."
-        }
-      ]
-    });
-    document.head.appendChild(schemaScript);
-
-    return () => {
-      if (document.head.contains(schemaScript)) document.head.removeChild(schemaScript);
-    };
+    // Software Application schema is provided server-side in page.jsx
   }, []);
 
-  const computeTax = (profit, receipts) => {
+  const computeBaseSlabTax = (income) => {
+    let t = 0;
+    if (income > 400000) {
+      t += Math.min(income - 400000, 400000) * 0.05;
+      if (income > 800000) {
+        t += Math.min(income - 800000, 400000) * 0.10;
+        if (income > 1200000) {
+          t += Math.min(income - 1200000, 400000) * 0.15;
+          if (income > 1600000) {
+            t += Math.min(income - 1600000, 400000) * 0.20;
+            if (income > 2000000) {
+              t += Math.min(income - 2000000, 400000) * 0.25;
+              if (income > 2400000) {
+                t += (income - 2400000) * 0.30;
+              }
+            }
+          }
+        }
+      }
+    }
+    return t;
+  };
+
+  const computeTax = (profit) => {
     let tax = 0;
     let slabBreakdown = [];
 
@@ -102,14 +105,36 @@ export default function Section44ADACalculator() {
       }
     }
 
-    const cess = tax * 0.04;
-    const totalTax = tax + cess;
+    // Statutory Surcharge under New Tax Regime (capped at 25%) with marginal relief
+    let surcharge = 0;
+    let surchargeRate = "";
+    if (profit > 20000000) {
+      surchargeRate = "25%";
+      const raw = tax * 0.25;
+      const capAt2Cr = computeBaseSlabTax(20000000) * 1.15 + (profit - 20000000);
+      surcharge = Math.max(0, Math.min(tax + raw, capAt2Cr) - tax);
+    } else if (profit > 10000000) {
+      surchargeRate = "15%";
+      const raw = tax * 0.15;
+      const capAt1Cr = computeBaseSlabTax(10000000) * 1.10 + (profit - 10000000);
+      surcharge = Math.max(0, Math.min(tax + raw, capAt1Cr) - tax);
+    } else if (profit > 5000000) {
+      surchargeRate = "10%";
+      const raw = tax * 0.10;
+      const capAt50L = computeBaseSlabTax(5000000) + (profit - 5000000);
+      surcharge = Math.max(0, Math.min(tax + raw, capAt50L) - tax);
+    }
+
+    const cess = (tax + surcharge) * 0.04;
+    const totalTax = tax + surcharge + cess;
 
     return {
       taxableIncome: profit,
       baseTax: tax + rebate87A + marginalRelief,
       rebate87A,
       marginalRelief,
+      surcharge,
+      surchargeRate,
       cess,
       totalTax,
       slabBreakdown
@@ -120,7 +145,7 @@ export default function Section44ADACalculator() {
     const receipts = Number(grossReceipts);
     if (!receipts || receipts <= 0) return null;
 
-    const expenses = Number(actualExpenses) || 0;
+    const expenses = Math.max(0, Number(actualExpenses) || 0);
 
     // 44ADA Calculation
     const deemedProfit = receipts * 0.50;
@@ -186,11 +211,12 @@ export default function Section44ADACalculator() {
               <h2 style={{ fontSize: "18px", fontWeight: "700", color: "var(--text-primary)", marginBottom: "24px", display: "flex", alignItems: "center", gap: "8px" }}><span>💰</span> Your Annual Finances</h2>
               
               <div style={{ marginBottom: "24px" }}>
-                <label style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "var(--text-secondary)", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.05em" }}>Gross Receipts (FY 2026-27)</label>
+                <label htmlFor="ada-gross-receipts" style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "var(--text-secondary)", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.05em" }}>Gross Receipts (FY 2026-27)</label>
                 <div style={{ position: "relative" }}>
                   <span style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)", fontSize: "18px", fontWeight: "600" }}>₹</span>
                   <input 
-                    type="number" inputMode="decimal" 
+                    id="ada-gross-receipts"
+                    type="number" inputMode="decimal" min="0"
                     value={grossReceipts} 
                     onChange={e => setGrossReceipts(e.target.value)} 
                     placeholder="2000000" 
@@ -202,11 +228,12 @@ export default function Section44ADACalculator() {
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "var(--text-secondary)", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.05em" }}>Actual Business Expenses</label>
+                <label htmlFor="ada-actual-expenses" style={{ display: "block", fontSize: "13px", fontWeight: "700", color: "var(--text-secondary)", marginBottom: "10px", textTransform: "uppercase", letterSpacing: "0.05em" }}>Actual Business Expenses</label>
                 <div style={{ position: "relative" }}>
                   <span style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)", color: "var(--text-secondary)", fontSize: "18px", fontWeight: "600" }}>₹</span>
                   <input 
-                    type="number" inputMode="decimal" 
+                    id="ada-actual-expenses"
+                    type="number" inputMode="decimal" min="0"
                     value={actualExpenses} 
                     onChange={e => setActualExpenses(e.target.value)} 
                     placeholder="e.g. 500000" 
@@ -313,8 +340,8 @@ export default function Section44ADACalculator() {
                     </div>
 
                     <div style={{ background: "var(--glass-bg)", borderRadius: "8px", padding: "12px" }}>
-                      <p style={{ fontSize: "12px", color: "var(--text-secondary)", margin: "0 0 4px 0" }}>Cash in Pocket</p>
-                      <p style={{ fontSize: "14px", fontWeight: "700", color: "var(--text-primary)", margin: 0 }}>₹{fmt(data.adaTakeHome)}</p>
+                      <p style={{ fontSize: "12px", color: "var(--text-secondary)", margin: "0 0 4px 0" }}>{data.adaTakeHome < 0 ? "Net Cash Deficit" : "Cash in Pocket"}</p>
+                      <p style={{ fontSize: "14px", fontWeight: "700", color: data.adaTakeHome < 0 ? "#ef4444" : "var(--text-primary)", margin: 0 }}>{data.adaTakeHome < 0 ? `-₹${fmt(Math.abs(data.adaTakeHome))}` : `₹${fmt(data.adaTakeHome)}`}</p>
                     </div>
                   </div>
 
@@ -333,8 +360,8 @@ export default function Section44ADACalculator() {
                     </div>
 
                     <div style={{ background: "var(--glass-bg)", borderRadius: "8px", padding: "12px" }}>
-                      <p style={{ fontSize: "12px", color: "var(--text-secondary)", margin: "0 0 4px 0" }}>Cash in Pocket</p>
-                      <p style={{ fontSize: "14px", fontWeight: "700", color: "var(--text-primary)", margin: 0 }}>₹{fmt(data.normalTakeHome)}</p>
+                      <p style={{ fontSize: "12px", color: "var(--text-secondary)", margin: "0 0 4px 0" }}>{data.normalTakeHome < 0 ? "Net Cash Deficit" : "Cash in Pocket"}</p>
+                      <p style={{ fontSize: "14px", fontWeight: "700", color: data.normalTakeHome < 0 ? "#ef4444" : "var(--text-primary)", margin: 0 }}>{data.normalTakeHome < 0 ? `-₹${fmt(Math.abs(data.normalTakeHome))}` : `₹${fmt(data.normalTakeHome)}`}</p>
                     </div>
                   </div>
                 </div>
@@ -366,6 +393,20 @@ export default function Section44ADACalculator() {
                               *Note: Special-rate incomes (like short-term capital gains) may have different rebate rules.
                             </p>
                           </>
+                        )}
+
+                        {activeResult.marginalRelief > 0 && (
+                          <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", color: "#34d399", fontWeight: "500" }}>
+                            <span>Marginal Relief (87A)</span>
+                            <span>- ₹{fmt(activeResult.marginalRelief)}</span>
+                          </div>
+                        )}
+
+                        {activeResult.surcharge > 0 && (
+                          <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px", color: "var(--text-secondary)" }}>
+                            <span>Surcharge ({activeResult.surchargeRate})</span>
+                            <span>₹{fmt(activeResult.surcharge)}</span>
+                          </div>
                         )}
 
                         {activeResult.cess > 0 && (

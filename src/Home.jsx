@@ -8,18 +8,31 @@ import ScrollPathSection from "./ScrollPathSection";
 function Cursor() {
   const dot = useRef(null);
   const ring = useRef(null);
+  const [enabled, setEnabled] = useState(false);
+  const [moved, setMoved] = useState(false);
+
   useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches) return;
+    setEnabled(true);
+    let timer;
     const move = (e) => {
+      setMoved(true);
       if (dot.current) { dot.current.style.left = e.clientX + "px"; dot.current.style.top = e.clientY + "px"; }
-      setTimeout(() => { if (ring.current) { ring.current.style.left = e.clientX + "px"; ring.current.style.top = e.clientY + "px"; } }, 70);
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (ring.current) { ring.current.style.left = e.clientX + "px"; ring.current.style.top = e.clientY + "px"; } }, 70);
     };
     window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
+    return () => {
+      window.removeEventListener("mousemove", move);
+      clearTimeout(timer);
+    };
   }, []);
+
+  if (!enabled) return null;
   return (
     <>
-      <div ref={dot} style={{ position: "fixed", width: 8, height: 8, background: "#0076ff", borderRadius: "50%", pointerEvents: "none", zIndex: 99999, transform: "translate(-50%,-50%)", boxShadow: "0 0 12px #0076ff, 0 0 24px #0076ff", transition: "transform 0.1s" }} />
-      <div ref={ring} style={{ position: "fixed", width: 36, height: 36, border: "1.5px solid rgba(0,118,255,0.5)", borderRadius: "50%", pointerEvents: "none", zIndex: 99998, transform: "translate(-50%,-50%)", transition: "left 0.07s ease, top 0.07s ease" }} />
+      <div ref={dot} style={{ position: "fixed", left: -100, top: -100, opacity: moved ? 1 : 0, width: 8, height: 8, background: "#0076ff", borderRadius: "50%", pointerEvents: "none", zIndex: 99999, transform: "translate(-50%,-50%)", boxShadow: "0 0 12px #0076ff, 0 0 24px #0076ff", transition: "transform 0.1s, opacity 0.2s" }} />
+      <div ref={ring} style={{ position: "fixed", left: -100, top: -100, opacity: moved ? 1 : 0, width: 36, height: 36, border: "1.5px solid rgba(0,118,255,0.5)", borderRadius: "50%", pointerEvents: "none", zIndex: 99998, transform: "translate(-50%,-50%)", transition: "left 0.07s ease, top 0.07s ease, opacity 0.2s" }} />
     </>
   );
 }
@@ -36,13 +49,8 @@ function useReveal(threshold = 0.15) {
   return [ref, visible];
 }
 
-function Reveal({ children, delay = 0, y = 40 }) {
-  const [ref, visible] = useReveal();
-  return (
-    <div ref={ref} style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : `translateY(${y}px)`, transition: `opacity 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s, transform 0.8s cubic-bezier(0.16,1,0.3,1) ${delay}s` }}>
-      {children}
-    </div>
-  );
+function Reveal({ children }) {
+  return <div>{children}</div>;
 }
 
 // ── Counter ──────────────────────────────────────────────────────
@@ -65,7 +73,6 @@ function Counter({ end, suffix = "", prefix = "" }) {
 // ── 3D Tool Card ─────────────────────────────────────────────────
 function ToolCard({ tool, index }) {
   const cardRef = useRef(null);
-  const [ref, visible] = useReveal();
   const [hovered, setHovered] = useState(false);
 
   const onMove = (e) => {
@@ -90,7 +97,7 @@ function ToolCard({ tool, index }) {
   const accent = accents[index % accents.length];
 
   return (
-    <div ref={ref} style={{ opacity: visible ? 1 : 0, transform: visible ? "translateY(0)" : "translateY(48px)", transition: `opacity 0.7s ease ${index * 0.08}s, transform 0.7s ease ${index * 0.08}s` }}>
+    <div>
       <div ref={cardRef} onMouseMove={onMove} onMouseLeave={onLeave} onMouseEnter={() => setHovered(true)}
         style={{ background: "var(--card-bg)", backdropFilter: "blur(24px)", border: `1px solid ${hovered ? `${accent}60` : "var(--card-border)"}`, borderRadius: 24, padding: "28px 24px", cursor: tool.page ? "pointer" : "default", transition: "transform 0.2s ease, box-shadow 0.2s ease, background 0.3s, border-color 0.3s", boxShadow: hovered ? "var(--card-hover-shadow)" : "var(--card-shadow)", position: "relative", overflow: "hidden", minHeight: 190 }}>
 
@@ -131,10 +138,14 @@ function FloatingIcons() {
   ];
 
   const icons = Array.from({ length: 15 }, (_, i) => ({
-    id: i, x: Math.random() * 100, y: Math.random() * 100,
-    size: Math.random() * 24 + 16, dur: Math.random() * 20 + 15, delay: Math.random() * 6,
+    id: i,
+    x: (i * 37 + 11) % 94,
+    y: (i * 53 + 7) % 92,
+    size: 18 + (i % 4) * 5,
+    dur: 16 + (i % 5) * 4,
+    delay: (i % 6) * 0.8,
     svg: svgs[i % svgs.length],
-    rot: Math.random() * 360
+    rot: (i * 45) % 360
   }));
   
   return (
@@ -155,13 +166,18 @@ function FloatingIcons() {
 /* eslint-disable react-hooks/purity */
 function Particles() {
   const particles = Array.from({ length: 20 }, (_, i) => ({
-    id: i, x: Math.random() * 100, y: Math.random() * 100,
-    size: Math.random() * 3 + 1, dur: Math.random() * 12 + 8, delay: Math.random() * 6
+    id: i,
+    x: (i * 41 + 5) % 96,
+    y: (i * 29 + 13) % 94,
+    size: 1.5 + (i % 3),
+    dur: 9 + (i % 5) * 2,
+    delay: (i % 6) * 0.9,
+    alpha: 0.15 + (i % 4) * 0.06
   }));
   return (
     <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden", display: "var(--particle-circle-display)" }}>
       {particles.map(p => (
-        <div key={p.id} style={{ position: "absolute", left: p.x + "%", top: p.y + "%", width: p.size, height: p.size, borderRadius: "50%", background: `rgba(0,118,255,${Math.random() * 0.3 + 0.1})`, animation: `particleFloat ${p.dur}s ${p.delay}s infinite ease-in-out alternate`, boxShadow: `0 0 ${p.size * 4}px rgba(0,118,255,0.4)` }} />
+        <div key={p.id} style={{ position: "absolute", left: p.x + "%", top: p.y + "%", width: p.size, height: p.size, borderRadius: "50%", background: `rgba(0,118,255,${p.alpha})`, animation: `particleFloat ${p.dur}s ${p.delay}s infinite ease-in-out alternate`, boxShadow: `0 0 ${p.size * 4}px rgba(0,118,255,0.4)` }} />
       ))}
     </div>
   );
@@ -211,6 +227,13 @@ export default function Home({ children }) {
 
   // SEO Setup is now handled in src/app/page.jsx (Server Component)
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) {
+      setSearch(q);
+      setTimeout(() => {
+        document.getElementById("tools-section")?.scrollIntoView({ behavior: "smooth" });
+      }, 150);
+    }
     const s = () => setScrolled(window.scrollY > 60);
     window.addEventListener("scroll", s);
     return () => window.removeEventListener("scroll", s);
@@ -273,7 +296,7 @@ export default function Home({ children }) {
       
 
       <style>{`
-        * { cursor: none !important; }
+        @media (pointer: fine) { * { cursor: none !important; } }
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: var(--bg-primary); }
         ::-webkit-scrollbar-thumb { background: linear-gradient(#0076ff, #00c6ff); border-radius: 4px; }
@@ -388,7 +411,7 @@ export default function Home({ children }) {
 
         {/* Subtitle */}
         <p style={{ fontSize: "clamp(16px, 2.2vw, 21px)", color: "var(--text-secondary)", maxWidth: 580, lineHeight: 1.7, marginBottom: 48, animation: "fadeInUp 0.7s 0.3s both" }}>
-          Free <strong style={{ color: "var(--text-primary)" }}>GST Calculator</strong>, <strong style={{ color: "var(--text-primary)" }}>Invoice Generator</strong>, Email Writer & more — built for <strong style={{ color: "var(--text-primary)" }}>Indian freelancers & small businesses</strong>. No login. No fees. Forever.
+          Free <strong style={{ color: "var(--text-primary)" }}>GST Calculator</strong>, <strong style={{ color: "var(--text-primary)" }}>Invoice Generator</strong>, Tax Calculators & more — built for <strong style={{ color: "var(--text-primary)" }}>Indian freelancers & small businesses</strong>. No login. No fees. Forever.
         </p>
 
         {/* CTA Buttons */}
@@ -398,14 +421,14 @@ export default function Home({ children }) {
             Explore All Tools →
           </button>
           <Link href="/gst-calculator" style={{ textDecoration: 'none' }}>
-            <button className="cta-btn-secondary" style={{ padding: "17px 36px", background: "var(--bg-secondary)", border: "1px solid var(--card-border)", boxShadow: "var(--card-shadow)", borderRadius: 14, color: "var(--text-primary)", fontSize: 17, fontWeight: 600, fontFamily: "'DM Sans',sans-serif", transition: "all 0.3s", cursor: "pointer" }}>
+            <button className="cta-btn-secondary" style={{ padding: "17px 36px", background: "var(--card-bg)", border: "1px solid var(--card-border)", boxShadow: "var(--card-shadow)", borderRadius: 14, color: "var(--text-primary)", fontSize: 17, fontWeight: 600, fontFamily: "'DM Sans',sans-serif", transition: "all 0.3s", cursor: "pointer" }}>
               🧮 GST Calculator
             </button>
           </Link>
         </div>
 
         {/* Stats */}
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "24px", animation: "fadeInUp 0.7s 0.5s both" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "24px", marginBottom: "48px", animation: "fadeInUp 0.7s 0.5s both" }}>
           {stats.map((s, i) => (
             <div key={s.label} style={{ padding: "16px 24px", background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "16px", textAlign: "center", display: "flex", alignItems: "center", gap: "12px" }}>
               <div style={{ fontSize: 24 }}>{s.icon}</div>
@@ -415,9 +438,9 @@ export default function Home({ children }) {
         </div>
 
         {/* Scroll indicator */}
-        <div style={{ position: "absolute", bottom: 40, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, animation: "floatY 2.5s ease infinite" }}>
-          <div style={{ width: 1, height: 52, background: "linear-gradient(180deg, transparent, #6366f1)" }} />
-          <span style={{ fontSize: 10, color: "#1e293b", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase" }}>Scroll</span>
+        <div style={{ position: "relative", marginTop: "8px", display: "flex", flexDirection: "column", alignItems: "center", gap: 6, animation: "floatY 2.5s ease infinite" }}>
+          <div style={{ width: 1, height: 32, background: "linear-gradient(180deg, transparent, #6366f1)" }} />
+          <span style={{ fontSize: 10, color: "var(--text-secondary)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase" }}>Scroll</span>
         </div>
       </section>
 
@@ -683,8 +706,13 @@ export default function Home({ children }) {
             {/* Tools */}
             <div>
               <p style={{ fontSize: 11, fontWeight: 700, color: "var(--text-primary)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 18 }}>Tools</p>
-              {["GST Calculator", "Invoice Generator", "Rate Calculator", "Tax Calculator"].map(t => (
-                <p key={t} className="footer-link" style={{ fontSize: 14, color: "var(--text-secondary)", marginBottom: 12, cursor: "pointer", transition: "color 0.2s" }}>{t}</p>
+              {[
+                { name: "GST Calculator", path: "/gst-calculator" },
+                { name: "Invoice Generator", path: "/invoice-generator" },
+                { name: "Rate Calculator", path: "/freelance-rate-calculator" },
+                { name: "Tax Calculator", path: "/tax-calculator" }
+              ].map(t => (
+                <Link key={t.name} href={t.path} className="footer-link" style={{ display: "block", textDecoration: "none", fontSize: 14, color: "var(--text-secondary)", marginBottom: 12, cursor: "pointer", transition: "color 0.2s" }}>{t.name}</Link>
               ))}
             </div>
 
@@ -707,7 +735,7 @@ export default function Home({ children }) {
             <div>
               <p style={{ fontSize: 11, fontWeight: 700, color: "var(--text-primary)", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 18 }}>Resources</p>
               <Link href="/guides/gst-for-freelancers-india" className="footer-link" style={{ display: "block", textDecoration: "none", fontSize: 14, color: "var(--text-secondary)", marginBottom: 12, transition: "color 0.2s" }}>GST Guide India</Link>
-              <Link href="/blog/how-to-make-gst-invoice-online-free" className="footer-link" style={{ display: "block", textDecoration: "none", fontSize: 14, color: "var(--text-secondary)", marginBottom: 12, transition: "color 0.2s" }}>Invoice Format</Link>
+              <Link href="/guides/how-to-make-gst-invoice-online-free" className="footer-link" style={{ display: "block", textDecoration: "none", fontSize: 14, color: "var(--text-secondary)", marginBottom: 12, transition: "color 0.2s" }}>Invoice Format</Link>
               <Link href="/blog/section-44ada-freelancers" className="footer-link" style={{ display: "block", textDecoration: "none", fontSize: 14, color: "var(--text-secondary)", marginBottom: 12, transition: "color 0.2s" }}>44ADA Tax Tips</Link>
               <Link href="/guides/how-to-price-freelance-services" className="footer-link" style={{ display: "block", textDecoration: "none", fontSize: 14, color: "var(--text-secondary)", marginBottom: 12, transition: "color 0.2s" }}>Rate Guide</Link>
               <Link href="/guides" className="footer-link" style={{ display: "block", textDecoration: "none", fontSize: 14, color: "var(--text-secondary)", marginBottom: 12, transition: "color 0.2s" }}>View All Guides</Link>

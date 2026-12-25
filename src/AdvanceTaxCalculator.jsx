@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Navbar from "./components/Navbar";
 
 export default function AdvanceTaxCalculator() {
   const [totalTax, setTotalTax] = useState("");
@@ -52,8 +53,11 @@ export default function AdvanceTaxCalculator() {
     };
   }, []);
 
-  const num = (val) => Number(val) || 0;
-  const netLiability = Math.max(0, num(totalTax) - num(tds));
+  const num = (val) => Math.max(0, Number(val) || 0);
+  const taxNum = num(totalTax);
+  const tdsNum = num(tds);
+  const netLiability = Math.max(0, taxNum - tdsNum);
+  const refundDue = Math.max(0, tdsNum - taxNum);
   const requiresAdvanceTax = netLiability >= 10000;
 
   let installments = [];
@@ -80,21 +84,10 @@ export default function AdvanceTaxCalculator() {
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg-primary)", fontFamily: "'DM Sans',sans-serif", color: "var(--text-primary)" }}>
-      <header style={{ padding: "24px 5vw", borderBottom: "1px solid var(--glass-bg)", position: "sticky", top: 0, background: "rgba(2,6,23,0.8)", backdropFilter: "blur(12px)", zIndex: 100, display: "flex", flexWrap: "wrap", gap: "16px", justifyContent: "space-between", alignItems: "center" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-  <img src="/logo.png" alt="KaroTools Logo" style={{ height: "56px", margin: "0 -24px 0 0", objectFit: "contain", position: "relative", zIndex: 10 }} />
-  <span style={{ fontSize: "22px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)" }}>
-    Karo<span style={{ background: "linear-gradient(135deg, #0076ff, #005ae6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Tools</span>
-  </span>
-</div>
-        </Link>
-        <Link href="/" style={{ fontSize: "14px", fontWeight: "600", color: "var(--text-secondary)", textDecoration: "none", padding: "8px 16px", background: "var(--glass-bg)", borderRadius: "8px" }}>Explore Tools →</Link>
-      </header>
+      <Navbar />
 
       <div style={{ padding: "60px 5vw", maxWidth: "800px", margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: "48px" }}>
-          <div style={{ display: "inline-block", padding: "6px 16px", background: "rgba(245,158,11,0.1)", color: "#fcd34d", borderRadius: "20px", fontSize: "12px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "16px" }}>FY 2026-27</div>
           <h1 style={{ fontSize: "clamp(32px, 5vw, 48px)", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)", margin: "0 0 16px 0", lineHeight: "1.1", letterSpacing: "-1px" }}>Advance Tax Calculator</h1>
 
           {/* COMPLIANCE BADGE */}
@@ -145,7 +138,12 @@ export default function AdvanceTaxCalculator() {
                 <span>✅</span> No Advance Tax required! Liability is below ₹10,000.
               </div>
             )}
-            {!requiresAdvanceTax && netLiability === 0 && (
+            {!requiresAdvanceTax && netLiability === 0 && taxNum > 0 && (
+              <div style={{ padding: "16px", background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)", borderRadius: "12px", color: "#10b981", fontSize: "14px", fontWeight: "600", display: "flex", alignItems: "center", gap: "10px" }}>
+                <span>✅</span> No Advance Tax required! Your TDS covers your tax liability{refundDue > 0 ? ` (Estimated Refund: ₹${fmt(refundDue)})` : ""}.
+              </div>
+            )}
+            {!requiresAdvanceTax && netLiability === 0 && taxNum === 0 && (
               <div style={{ padding: "16px", background: "var(--glass-bg)", border: "1px dashed var(--border-color)", borderRadius: "12px", color: "var(--text-secondary)", fontSize: "14px", textAlign: "center" }}>
                 Enter your details above to see the calculation.
               </div>

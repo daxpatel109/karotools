@@ -83,7 +83,7 @@ export default function Page() {
         </div>
         {/* FAQ SECTION */}
         <div style={{ marginBottom: "40px" }}>
-          <h2 style={{ fontSize: "24px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "24px", color: "var(--text-primary)" }}>Frequently Asked Questions</h2>
+          <h2 style={{ fontSize: "24px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "24px", color: "var(--text-primary)" }}>Additional 44ADA Tax FAQs</h2>
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
             {faqs.map((faq, i) => (
               <div key={i} className="glass-panel" style={{ padding: "24px", borderRadius: "16px", background: "var(--glass-bg)", border: "1px solid var(--glass-border)" }}>

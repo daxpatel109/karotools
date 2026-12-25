@@ -44,15 +44,15 @@ export default function ClientCalculator() {
     else if (val === "Custom") setFxMarkupPercent(0);
   };
 
-  // Safe Math
-  const numAmount = parseFloat(amount) || 0;
-  const numExchangeRate = parseFloat(exchangeRate) || 0;
-  const numPlatformFee = parseFloat(platformFeePercent) || 0;
-  const numGst = parseFloat(gstPercent) || 0;
-  const numWithholding = parseFloat(withholdingPercent) || 0;
-  const numWithdrawalFee = parseFloat(withdrawalFee) || 0;
-  const numBankReceivingFee = parseFloat(bankReceivingFee) || 0;
-  const numFxMarkup = parseFloat(fxMarkupPercent) || 0;
+  // Safe Math (clamp non-negative)
+  const numAmount = Math.max(0, parseFloat(amount) || 0);
+  const numExchangeRate = Math.max(0, parseFloat(exchangeRate) || 0);
+  const numPlatformFee = Math.max(0, parseFloat(platformFeePercent) || 0);
+  const numGst = Math.max(0, parseFloat(gstPercent) || 0);
+  const numWithholding = Math.max(0, parseFloat(withholdingPercent) || 0);
+  const numWithdrawalFee = Math.max(0, parseFloat(withdrawalFee) || 0);
+  const numBankReceivingFee = Math.max(0, parseFloat(bankReceivingFee) || 0);
+  const numFxMarkup = Math.max(0, parseFloat(fxMarkupPercent) || 0);
 
   // Formula Spec
   const grossINR = numAmount * numExchangeRate;
@@ -114,10 +114,10 @@ export default function ClientCalculator() {
         {/* Basic Inputs */}
         <div style={{ display: "grid", gap: "20px" }}>
           <div>
-            <label style={{ display: "block", fontSize: "14px", color: "var(--text-secondary)", marginBottom: "8px" }}>{platform === "Custom" ? "Order" : platform + " order"} value</label>
+            <label htmlFor="uf-amount" style={{ display: "block", fontSize: "14px", color: "var(--text-secondary)", marginBottom: "8px" }}>{platform === "Custom" ? "Order" : platform + " order"} value</label>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-              <input type="number" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} style={{ flex: "1 1 120px", minWidth: 0, background: "var(--bg-primary)", border: "1px solid var(--border-color)", color: "var(--text-primary)", padding: "12px 16px", borderRadius: "8px", fontSize: "16px" }} />
-              <select value={currency} onChange={(e) => handleCurrencyChange(e.target.value)} style={{ width: "100px", minWidth: 0, background: "var(--bg-primary)", border: "1px solid var(--border-color)", color: "var(--text-primary)", padding: "12px 16px", borderRadius: "8px", fontSize: "16px" }}>
+              <input id="uf-amount" aria-label="Order value" min="0" type="number" inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} style={{ flex: "1 1 120px", minWidth: 0, background: "var(--bg-primary)", border: "1px solid var(--border-color)", color: "var(--text-primary)", padding: "12px 16px", borderRadius: "8px", fontSize: "16px" }} />
+              <select aria-label="Currency" value={currency} onChange={(e) => handleCurrencyChange(e.target.value)} style={{ width: "100px", minWidth: 0, background: "var(--bg-primary)", border: "1px solid var(--border-color)", color: "var(--text-primary)", padding: "12px 16px", borderRadius: "8px", fontSize: "16px" }}>
                 <option value="USD">USD</option>
                 <option value="EUR">EUR</option>
                 <option value="GBP">GBP</option>

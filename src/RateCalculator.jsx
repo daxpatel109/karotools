@@ -69,11 +69,13 @@ export default function RateCalculator() {
     };
   }, [monthlyExpenses, desiredSavings, workingDays, hoursPerDay, profitMargin]);
 
-  // Calculation Logic
-  const monthlyTarget = monthlyExpenses + desiredSavings;
-  const withProfit = monthlyTarget * (1 + profitMargin / 100);
-  const dailyRate = Math.round(withProfit / workingDays);
-  const hourlyRate = Math.round(dailyRate / hoursPerDay);
+  // Calculation Logic (guard against 0 / empty divisors)
+  const safeWorkingDays = Math.max(1, Number(workingDays) || 0);
+  const safeHoursPerDay = Math.max(1, Number(hoursPerDay) || 0);
+  const monthlyTarget = (Number(monthlyExpenses) || 0) + (Number(desiredSavings) || 0);
+  const withProfit = monthlyTarget * (1 + (Number(profitMargin) || 0) / 100);
+  const dailyRate = Math.round(withProfit / safeWorkingDays);
+  const hourlyRate = Math.round(dailyRate / safeHoursPerDay);
   const projectRate = Math.round(withProfit);
   const weeklyRate = Math.round(dailyRate * 5);
 
@@ -312,7 +314,7 @@ export default function RateCalculator() {
           <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "72px", height: "72px", borderRadius: "24px", background: "linear-gradient(135deg, var(--glass-bg), rgba(255,255,255,0.01))", border: "1px solid var(--border-color)", marginBottom: "20px", boxShadow: "0 12px 32px rgba(0,0,0,0.2)" }}>
             <span style={{ fontSize: "36px", filter: "drop-shadow(0 4px 12px rgba(0,0,0,0.3))" }}>💎</span>
           </div>
-          <h1 style={{ fontSize: "clamp(32px, 6vw, 48px)", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "12px", letterSpacing: "-0.02em", background: "linear-gradient(135deg, #ffffff 0%, #38bdf8 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Freelance Rate Calculator — Calculate Your Ideal Hourly Rate</h1>
+          <h1 style={{ fontSize: "clamp(32px, 6vw, 48px)", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "12px", letterSpacing: "-0.02em", background: "var(--hero-highlight)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Freelance Rate Calculator — Calculate Your Ideal Hourly Rate</h1>
 
           <p style={{ color: "var(--text-secondary)", fontSize: "clamp(14px, 3vw, 16px)", fontWeight: "400", letterSpacing: "0.01em" }}>Design your financial baseline and auto-generate client packages.</p>
         </div>
@@ -350,8 +352,8 @@ export default function RateCalculator() {
           >
             <div className="no-print" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "1px", background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent)" }} />
             
-            <p style={{ color: "#bae6fd", fontSize: "clamp(12px, 3vw, 14px)", fontWeight: "800", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "16px", transform: "translateZ(30px)", wordWrap: "break-word" }}>Base Minimum Hourly Rate</p>
-            <p className="text-gradient" style={{ fontSize: "clamp(48px, 10vw, 72px)", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", background: "linear-gradient(135deg, #ffffff, #bae6fd)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", lineHeight: 1, filter: "drop-shadow(0 4px 20px rgba(0,118,255, 0.3))", transform: "translateZ(50px)", wordBreak: "break-word" }}>
+            <p style={{ color: "var(--text-secondary)", fontSize: "clamp(12px, 3vw, 14px)", fontWeight: "800", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "16px", transform: "translateZ(30px)", wordWrap: "break-word" }}>Base Minimum Hourly Rate</p>
+            <p className="text-gradient" style={{ fontSize: "clamp(48px, 10vw, 72px)", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)", lineHeight: 1, filter: "drop-shadow(0 4px 20px rgba(0,118,255, 0.25))", transform: "translateZ(50px)", wordBreak: "break-word" }}>
               ₹{fmt(hourlyRate)}
             </p>
             
@@ -414,7 +416,7 @@ export default function RateCalculator() {
                 <div className="no-print" style={{ position: "absolute", top: "-12px", left: "50%", transform: "translateX(-50%) translateZ(30px)", background: "#0076ff", color: "#fff", padding: "4px 12px", borderRadius: "20px", fontSize: "11px", fontWeight: "800", textTransform: "uppercase", letterSpacing: "1px", whiteSpace: "nowrap" }}>Most Popular</div>
                 <h3 style={{ fontSize: "clamp(18px, 4vw, 20px)", fontWeight: "800", color: "#38bdf8", fontFamily: "'Plus Jakarta Sans',sans-serif", transform: "translateZ(20px)" }}>Professional</h3>
                 <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginBottom: "20px", transform: "translateZ(20px)", minHeight: "40px" }}>The standard engagement for complete execution.</p>
-                <div style={{ fontSize: "clamp(28px, 6vw, 36px)", fontWeight: "800", color: "#fff", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "24px", transform: "translateZ(40px)", wordBreak: "break-word" }}>₹{fmt(tierPro)}</div>
+                <div style={{ fontSize: "clamp(28px, 6vw, 36px)", fontWeight: "800", color: "var(--text-primary)", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "24px", transform: "translateZ(40px)", wordBreak: "break-word" }}>₹{fmt(tierPro)}</div>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, color: "var(--text-primary)", fontSize: "14px", transform: "translateZ(10px)" }}>
                   <li style={{ marginBottom: "12px", display: "flex", gap: "8px" }}><span style={{ color: "#38bdf8" }}>✓</span> ~25 Hours of Focus</li>
                   <li style={{ marginBottom: "12px", display: "flex", gap: "8px" }}><span style={{ color: "#38bdf8" }}>✓</span> Priority Delivery</li>
@@ -432,7 +434,7 @@ export default function RateCalculator() {
                 style={{ borderRadius: "20px", padding: "clamp(24px, 4vw, 32px)", borderTop: "4px solid #00c6ff", transition: "transform 0.1s ease-out", transformStyle: "preserve-3d" }}
               >
                 <h3 style={{ fontSize: "clamp(18px, 4vw, 20px)", fontWeight: "800", color: "#00c6ff", fontFamily: "'Plus Jakarta Sans',sans-serif", transform: "translateZ(20px)" }}>Premium Retainer</h3>
-                <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginBottom: "20px", transform: "translateZ(20px)", minHeight: "40px" }}>High-touch involvement. Acts as an professional workflow.</p>
+                <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginBottom: "20px", transform: "translateZ(20px)", minHeight: "40px" }}>High-touch involvement. Acts as a professional workflow.</p>
                 <div style={{ fontSize: "clamp(28px, 6vw, 36px)", fontWeight: "800", color: "var(--text-primary)", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "24px", transform: "translateZ(40px)", wordBreak: "break-word" }}>₹{fmt(tierElite)}<span style={{ fontSize: "16px", color: "var(--text-secondary)" }}>/mo</span></div>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, color: "var(--text-primary)", fontSize: "14px", transform: "translateZ(10px)" }}>
                   <li style={{ marginBottom: "12px", display: "flex", gap: "8px" }}><span style={{ color: "#00c6ff" }}>✓</span> ~50 Hours of Focus</li>

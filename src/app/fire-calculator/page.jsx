@@ -14,6 +14,7 @@ export const metadata = {
     description: 'Calculate your FIRE number in India using expenses, SIP, ROI, inflation and 3.5% withdrawal rate. Compare Lean, Regular and Fat FIRE targets.',
     url: 'https://karotools.in/fire-calculator',
     siteName: 'KaroTools',
+    images: [{ url: 'https://karotools.in/og-image.png', width: 1200, height: 630, alt: 'India FIRE Calculator 2026' }],
     locale: 'en_IN',
     type: 'website',
   },

@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Navbar from "./components/Navbar";
 
 export default function SalaryVsFreelanceCalculator() {
   const [monthlySalary, setMonthlySalary] = useState("100000");
@@ -52,7 +53,7 @@ export default function SalaryVsFreelanceCalculator() {
     };
   }, []);
 
-  const num = (val) => Number(val) || 0;
+  const num = (val) => Math.max(0, Number(val) || 0);
 
   // Logic
   const totalSalaryComp = (num(monthlySalary) * 12) + num(annualBonus);
@@ -75,17 +76,7 @@ export default function SalaryVsFreelanceCalculator() {
 
   return (
     <div style={{ minHeight: "100vh", background: "var(--bg-primary)", fontFamily: "'DM Sans',sans-serif", color: "var(--text-primary)" }}>
-      <header style={{ padding: "24px 5vw", borderBottom: "1px solid var(--glass-bg)", position: "sticky", top: 0, background: "rgba(2,6,23,0.8)", backdropFilter: "blur(12px)", zIndex: 100, display: "flex", flexWrap: "wrap", gap: "16px", justifyContent: "space-between", alignItems: "center" }}>
-        <Link href="/" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-  <img src="/logo.png" alt="KaroTools Logo" style={{ height: "56px", margin: "0 -24px 0 0", objectFit: "contain", position: "relative", zIndex: 10 }} />
-  <span style={{ fontSize: "22px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)" }}>
-    Karo<span style={{ background: "linear-gradient(135deg, #0076ff, #005ae6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Tools</span>
-  </span>
-</div>
-        </Link>
-        <Link href="/" style={{ fontSize: "14px", fontWeight: "600", color: "var(--text-secondary)", textDecoration: "none", padding: "8px 16px", background: "var(--glass-bg)", borderRadius: "8px" }}>Explore Tools →</Link>
-      </header>
+      <Navbar />
 
       <div style={{ padding: "60px 5vw", maxWidth: "900px", margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: "48px" }}>

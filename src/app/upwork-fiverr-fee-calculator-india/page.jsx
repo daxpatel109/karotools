@@ -13,12 +13,16 @@ export const metadata = {
     title: "Upwork & Fiverr Fee Calculator India | KaroTools",
     description: "Calculate Upwork and Fiverr fees and see how much you actually take home as an Indian freelancer. Compare platform fees and your net earnings.",
     url: "https://karotools.in/upwork-fiverr-fee-calculator-india",
+    siteName: "KaroTools",
+    images: [{ url: "https://karotools.in/og-image.png", width: 1200, height: 630, alt: "Upwork & Fiverr Fee Calculator India" }],
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Upwork & Fiverr Fee Calculator India | KaroTools",
     description: "Calculate Upwork and Fiverr fees and see how much you actually take home as an Indian freelancer. Compare platform fees and your net earnings.",
+    images: ["https://karotools.in/og-image.png"],
   },
 };
 

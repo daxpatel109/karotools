@@ -122,7 +122,7 @@ export default function SIPCalculator() {
                 type="range" 
                 min="500" max="100000" step="500"
                 value={monthlyInvestment} 
-                onChange={(e) => setMonthlyInvestment(Number(e.target.value))}
+                aria-label="Monthly Investment" onChange={(e) => setMonthlyInvestment(Number(e.target.value))}
                 style={{ width: "100%", accentColor: "#10b981", height: "6px", borderRadius: "10px", outline: "none", WebkitAppearance: "none", background: "var(--border-color)" }}
               />
               <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px", fontSize: "12px", color: "#475569", fontWeight: "600" }}>
@@ -143,7 +143,7 @@ export default function SIPCalculator() {
                 type="range" 
                 min="1" max="30" step="0.5"
                 value={returnRate} 
-                onChange={(e) => setReturnRate(Number(e.target.value))}
+                aria-label="Expected Return Rate (p.a)" onChange={(e) => setReturnRate(Number(e.target.value))}
                 style={{ width: "100%", accentColor: "#10b981", height: "6px", borderRadius: "10px", outline: "none", WebkitAppearance: "none", background: "var(--border-color)" }}
               />
               <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px", fontSize: "12px", color: "#475569", fontWeight: "600" }}>
@@ -164,7 +164,7 @@ export default function SIPCalculator() {
                 type="range" 
                 min="1" max="40" step="1"
                 value={timePeriod} 
-                onChange={(e) => setTimePeriod(Number(e.target.value))}
+                aria-label="Time Period in Years" onChange={(e) => setTimePeriod(Number(e.target.value))}
                 style={{ width: "100%", accentColor: "#10b981", height: "6px", borderRadius: "10px", outline: "none", WebkitAppearance: "none", background: "var(--border-color)" }}
               />
               <div style={{ display: "flex", justifyContent: "space-between", marginTop: "8px", fontSize: "12px", color: "#475569", fontWeight: "600" }}>
@@ -218,7 +218,7 @@ export default function SIPCalculator() {
 
         {/* SEO Text Content below calculator */}
         <div style={{ marginTop: "80px", borderTop: "1px solid var(--glass-bg)", paddingTop: "60px", maxWidth: "800px", margin: "80px auto 0" }}>
-          <h2 style={{ fontSize: "32px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "24px", color: "var(--text-primary)" }}>How does a SIP Calculator work?</h2>
+          <h2 style={{ fontSize: "32px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "24px", color: "var(--text-primary)" }}>Understanding SIP Compounding</h2>
           <p style={{ color: "var(--text-secondary)", fontSize: "18px", lineHeight: "1.7", marginBottom: "24px" }}>
             A Systematic Investment Plan (SIP) allows you to invest a fixed amount of money at regular intervals into mutual funds. The true power of a SIP comes from <strong>compounding</strong>, where your returns start generating their own returns over time.
           </p>
@@ -239,7 +239,7 @@ export default function SIPCalculator() {
             <div style={{ background: "var(--glass-bg)", padding: "24px", borderRadius: "16px", border: "1px solid var(--glass-bg)" }}>
               <h3 style={{ fontSize: "20px", fontWeight: "700", color: "var(--text-primary)", marginBottom: "12px" }}>Are SIP returns taxable in India?</h3>
               <p style={{ color: "var(--text-secondary)", fontSize: "16px", lineHeight: "1.6", margin: 0 }}>
-                Yes. For equity mutual funds, if you hold the investment for more than 1 year, the gains are classified as Long Term Capital Gains (LTCG). Currently, LTCG over ₹1 Lakh in a financial year is taxed at 10% (plus applicable surcharge and cess) without indexation benefits.
+                Yes. For equity mutual funds, if you hold the investment for more than 1 year, the gains are classified as Long Term Capital Gains (LTCG). Under current Indian tax rules (post-July 2024), LTCG over ₹1.25 Lakh in a financial year is taxed at 12.5% (plus applicable surcharge and cess) without indexation benefits.
               </p>
             </div>
 

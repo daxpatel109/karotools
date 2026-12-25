@@ -41,9 +41,9 @@ export default function Page() {
           </p>
         </div>
 
-        <div className="glass-panel" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "24px", padding: "40px", marginBottom: "40px" }}>
+        <div className="glass-panel" style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "24px", padding: "clamp(16px, 4vw, 40px)", marginBottom: "40px", maxWidth: "100%", boxSizing: "border-box" }}>
           <h2 style={{ fontSize: "24px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "20px" }}>Income Tax & Advance Tax Deadlines</h2>
-          <div style={{ overflowX: "auto", marginBottom: "32px" }}>
+          <div style={{ width: "100%", maxWidth: "100%", overflowX: "auto", WebkitOverflowScrolling: "touch", marginBottom: "32px" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", color: "var(--text-secondary)", fontSize: "16px", textAlign: "left", border: "1px solid var(--glass-border)", borderRadius: "8px", overflow: "hidden" }}>
               <thead>
                 <tr style={{ background: "rgba(255,255,255,0.05)", borderBottom: "1px solid var(--glass-border)" }}>
@@ -65,7 +65,7 @@ export default function Page() {
           </div>
 
           <h2 style={{ fontSize: "24px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", marginBottom: "20px" }}>GST Return Deadlines</h2>
-          <div style={{ overflowX: "auto", marginBottom: "32px" }}>
+          <div style={{ width: "100%", maxWidth: "100%", overflowX: "auto", WebkitOverflowScrolling: "touch", marginBottom: "32px" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", color: "var(--text-secondary)", fontSize: "16px", textAlign: "left", border: "1px solid var(--glass-border)", borderRadius: "8px", overflow: "hidden" }}>
               <thead>
                 <tr style={{ background: "rgba(255,255,255,0.05)", borderBottom: "1px solid var(--glass-border)" }}>

@@ -1,6 +1,6 @@
 "use client";
 import { SchemaScript, generateBreadcrumbSchema, generateOrganizationSchema } from "./lib/schema";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "./components/Navbar";
 import { formatSafeDate } from "./lib/dateUtils";
@@ -63,7 +63,7 @@ const dateStyle = {
 
 export function PrivacyPolicy() {
   useEffect(() => {
-    document.title = "Privacy Policy | KaroTools Enterprise";
+    document.title = "Privacy Policy | KaroTools";
     window.scrollTo(0, 0);
   }, []);
 
@@ -84,7 +84,7 @@ export function PrivacyPolicy() {
         </ul>
 
         <h2 style={h2Style}>2. How We Use Your Information</h2>
-        <p>Any data collected is used solely to provide, maintain, and improve our enterprise software solutions. We do not sell your personal data to third parties under any circumstances.</p>
+        <p>Any data collected is used solely to provide, maintain, and improve our free online tools and calculators. We do not sell your personal data to third parties under any circumstances.</p>
 
         <h2 style={h2Style}>3. Advertising & Cookies</h2>
         <p>We may use Google AdSense to serve ads. Google, as a third-party vendor, uses cookies to serve ads based on your prior visits to our site. You may opt out of personalized advertising by visiting Google Ads Settings.</p>
@@ -112,26 +112,18 @@ export function PrivacyPolicy() {
 
 export function TermsConditions() {
   useEffect(() => {
-    document.title = "Terms & Conditions | KaroTools Enterprise";
+    document.title = "Terms & Conditions | KaroTools";
     window.scrollTo(0, 0);
   }, []);
 
   return (
     <div style={legalContainerStyle}>
-      <nav style={navStyle}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-  <img src="/logo.png" alt="KaroTools Logo" style={{ height: "56px", margin: "0 -24px 0 0", objectFit: "contain", position: "relative", zIndex: 10 }} />
-  <span style={{ fontSize: "22px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)" }}>
-    Karo<span style={{ background: "linear-gradient(135deg, #0076ff, #005ae6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Tools</span>
-  </span>
-</div>
-        <Link href="/" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "14px", padding: "8px 16px", background: "var(--glass-bg)", borderRadius: "8px" }}>← Back to Home</Link>
-      </nav>
+      <Navbar />
       <div style={contentStyle}>
         <h1 style={h1Style}>Terms & Conditions</h1>
         <span style={dateStyle}>Effective Date: {formatSafeDate(new Date())}</span>
 
-        <p>These terms and conditions outline the rules and regulations for the use of KaroTools' Website and Enterprise Software Suite.</p>
+        <p>These terms and conditions outline the rules and regulations for the use of KaroTools' Website and free online business tools.</p>
 
         <h2 style={h2Style}>1. Acceptance of Terms</h2>
         <p>By accessing this website, we assume you accept these terms and conditions in full. Do not continue to use KaroTools if you do not accept all of the terms and conditions stated on this page.</p>
@@ -172,26 +164,69 @@ export function TermsConditions() {
 }
 
 export function ContactUs() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [topic, setTopic] = useState("General Support");
+  const [message, setMessage] = useState("");
+  const [status, setStatus] = useState(null);
+
   useEffect(() => {
-    document.title = "Contact Us | KaroTools Enterprise";
+    document.title = "Contact Us | KaroTools";
     window.scrollTo(0, 0);
   }, []);
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setStatus({ type: "error", text: "Please fill in your name, email, and message." });
+      return;
+    }
+    const subject = encodeURIComponent(`[KaroTools ${topic}] Inquiry from ${name.trim()}`);
+    const body = encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic}\n\n${message.trim()}`);
+    window.location.href = `mailto:support@karotools.in?subject=${subject}&body=${body}`;
+    setStatus({ type: "success", text: "Opening your email client with your inquiry pre-filled. You can also write directly to support@karotools.in." });
+  };
+
   return (
     <div style={legalContainerStyle}>
-      <nav style={navStyle}>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-  <img src="/logo.png" alt="KaroTools Logo" style={{ height: "56px", margin: "0 -24px 0 0", objectFit: "contain", position: "relative", zIndex: 10 }} />
-  <span style={{ fontSize: "22px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)" }}>
-    Karo<span style={{ background: "linear-gradient(135deg, #0076ff, #005ae6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Tools</span>
-  </span>
-</div>
-        <Link href="/" style={{ color: "var(--text-secondary)", textDecoration: "none", fontSize: "14px", padding: "8px 16px", background: "var(--glass-bg)", borderRadius: "8px" }}>← Back to Home</Link>
-      </nav>
+      <Navbar />
       <div style={contentStyle}>
         <h1 style={h1Style}>Contact Us</h1>
-        <p style={{ color: "var(--text-secondary)", fontSize: "16px", marginBottom: "32px", lineHeight: 1.8 }}>We build enterprise-grade tools for modern Indian businesses. Learn more <Link href="/about" style={{ color: "#a78bfa", textDecoration: "none" }}>about us</Link> or check out our <Link href="/blog" style={{ color: "#a78bfa", textDecoration: "none" }}>blog</Link>. Our mission is to empower freelancers, consultants, and small business owners with completely free, loginless, and highly accurate tools. Whether you need support with a specific calculator, want to report a technical bug, or wish to inquire about strategic business partnerships, our dedicated team is always here to help you succeed.</p>
+        <p style={{ color: "var(--text-secondary)", fontSize: "16px", marginBottom: "32px", lineHeight: 1.8 }}>We build free, practical tools for modern Indian freelancers and small businesses. Learn more <Link href="/about" style={{ color: "#a78bfa", textDecoration: "none" }}>about us</Link> or check out our <Link href="/blog" style={{ color: "#a78bfa", textDecoration: "none" }}>blog</Link>. Our mission is to empower freelancers, consultants, and small business owners with completely free, loginless, and accurate tools. Whether you need support with a specific calculator, want to report a bug, or wish to inquire about partnerships, we are here to help.</p>
         
+        <form onSubmit={handleSubmit} style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "16px", padding: "28px", marginBottom: "32px", display: "flex", flexDirection: "column", gap: "16px" }}>
+          <h2 style={{ ...h2Style, marginTop: 0, marginBottom: "4px" }}>Send Us a Message</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px" }}>
+            <div>
+              <label htmlFor="contact-name" style={{ display: "block", fontSize: "13px", fontWeight: "600", marginBottom: "6px", color: "var(--text-secondary)" }}>Your Name</label>
+              <input id="contact-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Aarav Sharma" style={{ width: "100%", padding: "12px 14px", borderRadius: "10px", border: "1px solid var(--glass-border)", background: "var(--bg-primary)", color: "var(--text-primary)", fontSize: "14px", boxSizing: "border-box" }} />
+            </div>
+            <div>
+              <label htmlFor="contact-email" style={{ display: "block", fontSize: "13px", fontWeight: "600", marginBottom: "6px", color: "var(--text-secondary)" }}>Email Address</label>
+              <input id="contact-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" style={{ width: "100%", padding: "12px 14px", borderRadius: "10px", border: "1px solid var(--glass-border)", background: "var(--bg-primary)", color: "var(--text-primary)", fontSize: "14px", boxSizing: "border-box" }} />
+            </div>
+          </div>
+          <div>
+            <label htmlFor="contact-topic" style={{ display: "block", fontSize: "13px", fontWeight: "600", marginBottom: "6px", color: "var(--text-secondary)" }}>Topic</label>
+            <select id="contact-topic" value={topic} onChange={(e) => setTopic(e.target.value)} style={{ width: "100%", padding: "12px 14px", borderRadius: "10px", border: "1px solid var(--glass-border)", background: "var(--bg-primary)", color: "var(--text-primary)", fontSize: "14px", boxSizing: "border-box" }}>
+              <option value="General Support">General Support</option>
+              <option value="Bug Report">Bug / Calculation Issue</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="Partnerships">Partnerships & Media</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="contact-message" style={{ display: "block", fontSize: "13px", fontWeight: "600", marginBottom: "6px", color: "var(--text-secondary)" }}>Message</label>
+            <textarea id="contact-message" rows={4} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="How can we help?" style={{ width: "100%", padding: "12px 14px", borderRadius: "10px", border: "1px solid var(--glass-border)", background: "var(--bg-primary)", color: "var(--text-primary)", fontSize: "14px", boxSizing: "border-box", resize: "vertical" }} />
+          </div>
+          {status && (
+            <p style={{ margin: 0, fontSize: "14px", color: status.type === "error" ? "#ef4444" : "#10b981", fontWeight: "600" }}>{status.text}</p>
+          )}
+          <button type="submit" style={{ alignSelf: "flex-start", padding: "12px 24px", borderRadius: "10px", border: "none", background: "linear-gradient(135deg, #0076ff, #005ae6)", color: "#fff", fontWeight: "700", fontSize: "15px", cursor: "pointer" }}>
+            Send Message →
+          </button>
+        </form>
+
         <div style={{ background: "rgba(124,58,237,0.05)", border: "1px solid rgba(124,58,237,0.2)", borderRadius: "16px", padding: "32px", display: "flex", flexDirection: "column", gap: "24px", marginBottom: "48px" }}>
           <div>
             <span style={{ display: "block", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-secondary)", fontWeight: "700", marginBottom: "8px" }}>General Support & Inquiries</span>
@@ -201,7 +236,7 @@ export function ContactUs() {
           
           <div>
             <span style={{ display: "block", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-secondary)", fontWeight: "700", marginBottom: "8px" }}>Partnerships & Media</span>
-            <span style={{ fontSize: "16px", color: "var(--text-primary)" }}>partner@karotools.in</span>
+            <a href="mailto:partner@karotools.in" style={{ fontSize: "16px", fontWeight: "600", color: "#a78bfa", textDecoration: "none" }}>partner@karotools.in</a>
             <p style={{ color: "var(--text-secondary)", fontSize: "14px", marginTop: "8px" }}>For press inquiries, brand collaborations, advertising opportunities, and API access requests.</p>
           </div>
 

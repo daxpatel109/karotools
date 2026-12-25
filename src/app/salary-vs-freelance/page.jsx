@@ -17,8 +17,8 @@ export default function Page() {
             The KaroTools Salary vs Freelance Calculator helps professionals in India compare their full-time CTC with equivalent freelance rates. It calculates the premium needed to cover self-employment taxes, lost benefits (like PF and health insurance), and unpaid time off. Try our <Link href="/freelance-rate-calculator" style={{ color: "#38bdf8", textDecoration: "none" }}>Freelance Rate Calculator</Link> to build custom rates from scratch.
           </p>
           <div style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-bg)", padding: "16px", borderRadius: "8px" }}>
-            <p style={{ color: "var(--text-primary)", fontSize: "14px", fontFamily: "monospace", margin: "0 0 8px 0" }}>Adjusted Freelance Target = CTC + Value of Benefits + Tax Differential</p>
-            <p style={{ color: "var(--text-primary)", fontSize: "14px", fontFamily: "monospace", margin: "0" }}>Equivalent Hourly Rate = Adjusted Freelance Target / Billable Hours</p>
+            <p style={{ color: "var(--text-primary)", fontSize: "14px", fontFamily: "monospace", margin: "0 0 8px 0" }}>Target Annual Revenue = (Monthly Salary × 12 + Bonus) × 1.15 + (Monthly Expenses × 12)</p>
+            <p style={{ color: "var(--text-primary)", fontSize: "14px", fontFamily: "monospace", margin: "0" }}>Equivalent Hourly Rate = Target Annual Revenue / (Working Days × Billable Hours/Day)</p>
           </div>
         </div>
       </div>

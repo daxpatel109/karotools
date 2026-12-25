@@ -129,7 +129,7 @@ export default function BlogPost() {
             <div style={{ display: "flex", gap: "12px", marginBottom: "24px" }}>
               <span style={{ backgroundColor: "rgba(56,189,248,0.1)", color: "#38bdf8", padding: "4px 12px", borderRadius: "100px", fontSize: "12px", fontWeight: "600", textTransform: "uppercase" }}>Complete Guide</span>
             </div>
-            <h1 style={{ fontSize: "clamp(32px, 5vw, 48px)", fontWeight: "800", fontFamily: "'Plus Jakarta Sans', sans-serif", lineHeight: "1.1", marginBottom: "24px", color: "#fff" }}>
+            <h1 style={{ fontSize: "clamp(32px, 5vw, 48px)", fontWeight: "800", fontFamily: "'Plus Jakarta Sans', sans-serif", lineHeight: "1.1", marginBottom: "24px", color: "var(--text-primary)" }}>
               How to Make a GST Invoice Online in India
             </h1>
             <p style={{ fontSize: "18px", color: "var(--text-primary)", lineHeight: "1.6", marginBottom: "24px" }}>
@@ -327,10 +327,10 @@ export default function BlogPost() {
           </ul>
 
           <div className={styles.linkCards}>
-            <Link href="/contract-generator" className={styles.linkCard}>
+            <Link href="/guides/proforma-invoice-guide" className={styles.linkCard}>
               <div className={styles.lcIcon}>📋</div>
-              <h4>Free Contract Generator</h4>
-              <p>Create a professional freelance contract to go alongside your invoice.</p>
+              <h4>Proforma Invoice Guide</h4>
+              <p>Learn when to issue a proforma invoice vs a final GST tax invoice.</p>
             </Link>
             <Link href="/tax-calculator" className={styles.linkCard}>
               <div className={styles.lcIcon}>🏛️</div>

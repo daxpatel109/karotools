@@ -22,11 +22,16 @@ const fmtINR = (n) => fmtINRString(n);
 
 const INDIAN_STATES = [
   "Select State", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana", 
-  "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", 
+  "Himachal Pradesh", "Jammu and Kashmir", "Jharkhand", "Karnataka", "Kerala", "Ladakh", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", 
   "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", 
-  "Uttarakhand", "West Bengal", "Andaman and Nicobar", "Chandigarh", "Dadra and Nagar Haveli", "Daman and Diu", 
-  "Lakshadweep", "Delhi", "Puducherry"
+  "Uttarakhand", "West Bengal", "Andaman and Nicobar", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", 
+  "Delhi", "Lakshadweep", "Puducherry"
 ];
+
+const isValidGSTIN = (g) => {
+  if (!g || !g.trim()) return true;
+  return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(g.trim().toUpperCase());
+};
 
 export default function InvoiceGenerator() {
   const [invoice, setInvoice] = useState({ number: "", date: "", due: "", notes: "Payment due within 15 days. Thank you for your business!", reverseCharge: "No", signatoryName: "" });
@@ -231,17 +236,26 @@ export default function InvoiceGenerator() {
     const rows = [
       ["Invoice Number", invoice.number],
       ["Invoice Date", invoice.date],
+      ["Currency", currency],
+      ["Tax Type", isExportLUT ? "Export LUT (0% IGST)" : (transType === "inter" ? "Inter-state (IGST)" : "Intra-state (CGST + SGST)")],
       ["Seller Name", seller.name],
+      ["Seller GSTIN", seller.gstin],
+      ["Seller State", seller.state],
       ["Buyer Name", buyer.name],
+      ["Buyer GSTIN", buyer.gstin],
+      ["Buyer State", buyer.state],
       ["Taxable Amount", calculatedTotals.baseStr],
+      ["CGST", calculatedTotals.cgstStr],
+      ["SGST", calculatedTotals.sgstStr],
+      ["IGST", calculatedTotals.igstStr],
       ["Total Amount", calculatedTotals.finalTotalStr],
       [""],
-      ["Description", "HSN/SAC", "Qty", "Rate", "GST %", "Total"]
+      ["Description", "HSN/SAC", "Qty", "Rate", "Discount %", "GST %", "Total"]
     ];
     items.forEach((item, i) => {
       const c = lineResults[i];
       if (!c.isBlank) {
-        rows.push([item.desc, item.hsn, item.qty, item.rate, item.gst, c.valid ? c.finalTotalStr : "Invalid"]);
+        rows.push([item.desc, item.hsn, item.qty, item.rate, item.discount || 0, isExportLUT ? 0 : item.gst, c.valid ? c.finalTotalStr : "Invalid"]);
       }
     });
 
@@ -355,7 +369,9 @@ export default function InvoiceGenerator() {
         sliceCanvas.height = 0;
       }
 
-      pdf.save(`INV-${invoice.number || '0001'}.pdf`);
+      const rawNo = (invoice.number || "0001").trim();
+      const pdfFileName = rawNo.toUpperCase().startsWith("INV-") ? `${rawNo}.pdf` : `INV-${rawNo}.pdf`;
+      pdf.save(pdfFileName);
       sendGAEvent("event", "invoice_pdf_downloaded", { tool_name: "Invoice Generator" });
     } catch {
       console.error("PDF Generation Error");
@@ -367,7 +383,7 @@ export default function InvoiceGenerator() {
     }
   };
 
-  const inp = { width: "100%", padding: "14px 16px", background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "10px", fontSize: "14px", color: "var(--text-primary)", outline: "none", transition: "all 0.2s", boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2)" };
+  const inp = { width: "100%", padding: "12px 12px", background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "10px", fontSize: "14px", color: "var(--text-primary)", outline: "none", transition: "all 0.2s", boxShadow: "inset 0 2px 4px rgba(0,0,0,0.2)", boxSizing: "border-box" };
   const lbl = { display: "block", fontWeight: "600", color: "var(--text-secondary)", marginBottom: "8px", fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase" };
   const sec = { paddingBottom: "32px", marginBottom: "32px", borderBottom: "1px solid var(--glass-bg)" };
 
@@ -397,8 +413,8 @@ export default function InvoiceGenerator() {
         .a4-container {
           width: 794px;
           min-height: 1123px;
-          background: white;
-          color: var(--bg-tertiary);
+          background: #ffffff;
+          color: #0f172a;
           padding: 20mm;
           box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px var(--border-color);
           font-family: 'DM Sans', sans-serif;
@@ -438,8 +454,8 @@ export default function InvoiceGenerator() {
         .editor-sidebar {
           width: var(--sidebar-width, 480px);
           min-width: var(--sidebar-width, 480px);
-          background: #080c17;
-          border-right: 1px solid var(--glass-bg);
+          background: var(--bg-secondary);
+          border-right: 1px solid var(--border-color);
           overflow-y: auto;
           padding: 40px;
         }
@@ -474,8 +490,8 @@ export default function InvoiceGenerator() {
         }
         .split-3-col {
           display: grid;
-          grid-template-columns: 1fr 1fr 1fr;
-          gap: 16px;
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+          gap: 12px;
         }
         .items-grid {
           display: flex;
@@ -646,8 +662,12 @@ export default function InvoiceGenerator() {
                     </select>
                   </div>
                   <div className="split-2-col">
-                    <div><label htmlFor="seller-gstin" style={lbl}>GSTIN (Optional)</label><input id="seller-gstin" value={seller.gstin} onChange={e => setSeller({...seller, gstin: e.target.value})} style={inp} maxLength={15}/></div>
-                    <div><label htmlFor="seller-pan" style={lbl}>PAN (Optional)</label><input id="seller-pan" value={seller.pan} onChange={e => setSeller({...seller, pan: e.target.value})} style={inp} maxLength={10}/></div>
+                    <div>
+                      <label htmlFor="seller-gstin" style={lbl}>GSTIN (Optional)</label>
+                      <input id="seller-gstin" value={seller.gstin} onChange={e => setSeller({...seller, gstin: e.target.value.toUpperCase()})} style={{ ...inp, borderColor: !isValidGSTIN(seller.gstin) ? "#ef4444" : "var(--glass-border)" }} maxLength={15}/>
+                      {!isValidGSTIN(seller.gstin) && <div style={{ color: "#ef4444", fontSize: "11px", marginTop: "4px", fontWeight: "600" }}>Invalid GSTIN format (15 chars, e.g. 27ABCDE1234F1Z5)</div>}
+                    </div>
+                    <div><label htmlFor="seller-pan" style={lbl}>PAN (Optional)</label><input id="seller-pan" value={seller.pan} onChange={e => setSeller({...seller, pan: e.target.value.toUpperCase()})} style={inp} maxLength={10}/></div>
                   </div>
                   <div className="split-2-col">
                     <div><label htmlFor="seller-email" style={lbl}>Email (Optional)</label><input id="seller-email" value={seller.email} onChange={e => setSeller({...seller, email: e.target.value})} style={inp}/></div>
@@ -713,7 +733,11 @@ export default function InvoiceGenerator() {
                       {INDIAN_STATES.map(s => <option key={s} value={s}>{s}</option>)}
                     </select>
                   </div>
-                  <div><label htmlFor="buyer-gstin" style={lbl}>GSTIN (Optional)</label><input id="buyer-gstin" value={buyer.gstin} onChange={e => setBuyer({...buyer, gstin: e.target.value})} style={inp} maxLength={15}/></div>
+                  <div>
+                    <label htmlFor="buyer-gstin" style={lbl}>GSTIN (Optional)</label>
+                    <input id="buyer-gstin" value={buyer.gstin} onChange={e => setBuyer({...buyer, gstin: e.target.value.toUpperCase()})} style={{ ...inp, borderColor: !isValidGSTIN(buyer.gstin) ? "#ef4444" : "var(--glass-border)" }} maxLength={15}/>
+                    {!isValidGSTIN(buyer.gstin) && <div style={{ color: "#ef4444", fontSize: "11px", marginTop: "4px", fontWeight: "600" }}>Invalid GSTIN format (15 chars, e.g. 27ABCDE1234F1Z5)</div>}
+                  </div>
                   <div className="split-2-col">
                     <div><label htmlFor="buyer-email" style={lbl}>Email (Optional)</label><input id="buyer-email" value={buyer.email} onChange={e => setBuyer({...buyer, email: e.target.value})} style={inp}/></div>
                     <div><label htmlFor="buyer-phone" style={lbl}>Phone (Optional)</label><input id="buyer-phone" value={buyer.phone} onChange={e => setBuyer({...buyer, phone: e.target.value})} style={inp}/></div>
@@ -770,8 +794,9 @@ export default function InvoiceGenerator() {
                           </div>
                           <div id={`uqc-help-${i}`} style={{ fontSize: "11px", color: "var(--text-secondary)", marginTop: "4px", gridColumn: "1 / -1" }}>Enter the applicable unit/UQC for goods. It may be left blank where not applicable.</div>
                         </div>
-                        <div className="items-row-3">
-                          <div><label htmlFor={`item-rate-${i}`} style={lbl}>Rate</label><input id={`item-rate-${i}`} type="number" inputMode="decimal" value={item.rate} onChange={e => updateItem(i, "rate", e.target.value)} style={inp}/></div>
+                        <div className="items-row-3" style={{ gridTemplateColumns: "1fr 1fr 1fr auto" }}>
+                          <div><label htmlFor={`item-rate-${i}`} style={lbl}>Rate</label><input id={`item-rate-${i}`} type="number" inputMode="decimal" min="0" value={item.rate} onChange={e => updateItem(i, "rate", e.target.value)} style={inp}/></div>
+                          <div><label htmlFor={`item-disc-${i}`} style={lbl}>Disc %</label><input id={`item-disc-${i}`} type="number" inputMode="decimal" min="0" max="100" value={item.discount} onChange={e => updateItem(i, "discount", e.target.value)} style={inp}/></div>
                           <div>
                             <label htmlFor={`item-gst-${i}`} style={lbl}>GST % {isExportLUT && "(0% LUT)"}</label>
                             <input 
@@ -856,16 +881,16 @@ export default function InvoiceGenerator() {
                       <h2 style={{ fontSize: "36px", fontWeight: "800", color: "#0076ff", margin: "0 0 16px 0", letterSpacing: "-1px" }}>TAX INVOICE</h2>
                     )}
                     <div style={{ display: "flex", gap: "24px" }}>
-                      <div><div style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "700", textTransform: "uppercase" }}>Invoice No</div><div style={{ fontSize: "14px", fontWeight: "600", color: "var(--bg-tertiary)" }}>{invoice.number || "-"}</div></div>
-                      <div><div style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "700", textTransform: "uppercase" }}>Invoice Date</div><div style={{ fontSize: "14px", fontWeight: "600", color: "var(--bg-tertiary)" }}>{invoice.date || "-"}</div></div>
-                      {invoice.due && <div><div style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "700", textTransform: "uppercase" }}>Due Date</div><div style={{ fontSize: "14px", fontWeight: "600", color: "var(--bg-tertiary)" }}>{invoice.due}</div></div>}
+                      <div><div style={{ fontSize: "11px", color: "#64748b", fontWeight: "700", textTransform: "uppercase" }}>Invoice No</div><div style={{ fontSize: "14px", fontWeight: "600", color: "#0f172a" }}>{invoice.number || "-"}</div></div>
+                      <div><div style={{ fontSize: "11px", color: "#64748b", fontWeight: "700", textTransform: "uppercase" }}>Invoice Date</div><div style={{ fontSize: "14px", fontWeight: "600", color: "#0f172a" }}>{invoice.date || "-"}</div></div>
+                      {invoice.due && <div><div style={{ fontSize: "11px", color: "#64748b", fontWeight: "700", textTransform: "uppercase" }}>Due Date</div><div style={{ fontSize: "14px", fontWeight: "600", color: "#0f172a" }}>{invoice.due}</div></div>}
                     </div>
                     <div style={{ marginTop: "12px", fontSize: "12px", color: "#475569", fontWeight: "600" }}>
                       Tax payable on reverse charge: {invoice.reverseCharge === "Yes" ? "Yes" : "No"}
                     </div>
                   </div>
                   <div style={{ textAlign: "right" }}>
-                    <h2 style={{ fontSize: "24px", fontWeight: "700", margin: "0 0 4px 0", color: "var(--bg-tertiary)" }}>{seller.name || "Your Business Name"}</h2>
+                    <h2 style={{ fontSize: "24px", fontWeight: "700", margin: "0 0 4px 0", color: "#0f172a" }}>{seller.name || "Your Business Name"}</h2>
                     <p style={{ fontSize: "12px", color: "#475569", margin: 0, whiteSpace: "pre-wrap", maxWidth: "250px", marginLeft: "auto" }}>{seller.address}</p>
                     {seller.state !== "Select State" && <p style={{ fontSize: "12px", color: "#475569", margin: "4px 0 0 0" }}><strong>State:</strong> {seller.state}</p>}
                     {seller.gstin && <p style={{ fontSize: "12px", color: "#475569", margin: "2px 0 0 0" }}><strong>GSTIN:</strong> {seller.gstin}</p>}
@@ -890,17 +915,17 @@ export default function InvoiceGenerator() {
 
                 {/* Bill To & Delivery */}
                 <div style={{ display: "flex", gap: "20px", marginBottom: "40px" }}>
-                  <div style={{ flex: 1, padding: "20px", background: "var(--text-primary)", borderRadius: "8px", borderLeft: "4px solid #0076ff" }}>
-                    <div style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Bill To</div>
-                    <h3 style={{ fontSize: "16px", fontWeight: "700", margin: "0 0 4px 0", color: "var(--bg-tertiary)" }}>{buyer.name || "Client Name"}</h3>
+                  <div style={{ flex: 1, padding: "20px", background: "#f8fafc", borderRadius: "8px", borderLeft: "4px solid #0076ff" }}>
+                    <div style={{ fontSize: "11px", color: "#64748b", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Bill To</div>
+                    <h3 style={{ fontSize: "16px", fontWeight: "700", margin: "0 0 4px 0", color: "#0f172a" }}>{buyer.name || "Client Name"}</h3>
                     {buyer.address && <p style={{ fontSize: "13px", color: "#475569", margin: "0 0 4px 0", whiteSpace: "pre-wrap" }}>{buyer.address}</p>}
                     {buyer.state !== "Select State" && <p style={{ fontSize: "13px", color: "#475569", margin: "0 0 2px 0" }}><strong>State:</strong> {buyer.state}</p>}
                     {buyer.gstin && <p style={{ fontSize: "13px", color: "#475569", margin: "0 0 2px 0" }}><strong>GSTIN:</strong> {buyer.gstin}</p>}
                     {buyer.email && <p style={{ fontSize: "13px", color: "#475569", margin: "0" }}><strong>Email:</strong> {buyer.email}</p>}
                   </div>
                   {buyer.deliveryAddressToggle && buyer.deliveryAddress && (
-                    <div style={{ flex: 1, padding: "20px", background: "var(--text-primary)", borderRadius: "8px", borderLeft: "4px solid #10b981" }}>
-                      <div style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Delivery Address</div>
+                    <div style={{ flex: 1, padding: "20px", background: "#f8fafc", borderRadius: "8px", borderLeft: "4px solid #10b981" }}>
+                      <div style={{ fontSize: "11px", color: "#64748b", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Delivery Address</div>
                       <p style={{ fontSize: "13px", color: "#475569", margin: "0", whiteSpace: "pre-wrap" }}>{buyer.deliveryAddress}</p>
                     </div>
                   )}
@@ -910,8 +935,8 @@ export default function InvoiceGenerator() {
                 <table style={{ width: "100%", borderCollapse: "collapse", marginBottom: "40px" }}>
                   <thead data-pdf-boundary="table-header">
                     <tr>
-                      <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "left" }}>Description</th>
-                      <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "left" }}>
+                      <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "left" }}>Description</th>
+                      <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "left" }}>
                         <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                           HSN/SAC
                           <span className="tooltip-container" tabIndex="0" title="Harmonized System of Nomenclature (HSN) or Service Accounting Code (SAC). Used to classify goods and services under GST.">
@@ -919,19 +944,19 @@ export default function InvoiceGenerator() {
                           </span>
                         </span>
                       </th>
-                      <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "right" }}>Qty</th>
-                      <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "right" }}>Rate ({currSymbol.trim()})</th>
+                      <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "right" }}>Qty</th>
+                      <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "right" }}>Rate ({currSymbol.trim()})</th>
                       {isExportLUT ? (
-                        <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "right" }}>IGST (0%)</th>
+                        <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "right" }}>IGST (0%)</th>
                       ) : transType === "intra" ? (
                         <>
-                          <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "right" }}>CGST</th>
-                          <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "right" }}>SGST</th>
+                          <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "right" }}>CGST</th>
+                          <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "right" }}>SGST</th>
                         </>
                       ) : (
-                        <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "right" }}>IGST</th>
+                        <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "right" }}>IGST</th>
                       )}
-                      <th style={{ padding: "12px 8px", background: "var(--text-primary)", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid var(--text-primary)", textAlign: "right" }}>Total ({currSymbol.trim()})</th>
+                      <th style={{ padding: "12px 8px", background: "#f8fafc", color: "#475569", fontSize: "12px", textTransform: "uppercase", borderBottom: "2px solid #e2e8f0", textAlign: "right" }}>Total ({currSymbol.trim()})</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -939,8 +964,8 @@ export default function InvoiceGenerator() {
                       const c = lineResults[i];
                       if (c.isBlank) return null;
                       return (
-                        <tr data-pdf-boundary="item-row" key={i} style={{ borderBottom: "1px solid var(--text-primary)" }}>
-                          <td style={{ padding: "16px 8px", fontSize: "13px", color: "var(--bg-tertiary)" }}>{item.desc || "-"}</td>
+                        <tr data-pdf-boundary="item-row" key={i} style={{ borderBottom: "1px solid #e2e8f0" }}>
+                          <td style={{ padding: "16px 8px", fontSize: "13px", color: "#0f172a" }}>{item.desc || "-"}</td>
                           <td style={{ padding: "16px 8px", fontSize: "13px", color: "#475569" }}>{item.hsn || "-"}</td>
                           <td style={{ padding: "16px 8px", fontSize: "13px", color: "#475569", textAlign: "right" }}>{item.qty}{item.uqc && item.uqc.trim() !== "" ? ` ${item.uqc.trim()}` : ""}</td>
                           <td style={{ padding: "16px 8px", fontSize: "13px", color: "#475569", textAlign: "right" }}>{fmtINR(item.rate)}</td>
@@ -954,7 +979,7 @@ export default function InvoiceGenerator() {
                           ) : (
                             <td style={{ padding: "16px 8px", fontSize: "13px", color: "#475569", textAlign: "right" }}>{item.gst}%</td>
                           )}
-                          <td style={{ padding: "16px 8px", fontSize: "13px", color: "var(--bg-tertiary)", fontWeight: "600", textAlign: "right" }}>{c.valid ? `${currSymbol}${fmtINR(c.finalTotalStr)}` : "Error"}</td>
+                          <td style={{ padding: "16px 8px", fontSize: "13px", color: "#0f172a", fontWeight: "600", textAlign: "right" }}>{c.valid ? `${currSymbol}${fmtINR(c.finalTotalStr)}` : "Error"}</td>
                         </tr>
                       );
                     })}
@@ -966,7 +991,7 @@ export default function InvoiceGenerator() {
                   
                   {/* Bank Details */}
                   <div style={{ width: "50%", paddingRight: "40px" }}>
-                    <div style={{ fontSize: "11px", color: "var(--text-secondary)", fontWeight: "700", textTransform: "uppercase", marginBottom: "12px", borderBottom: "1px solid var(--text-primary)", paddingBottom: "8px" }}>Bank Details</div>
+                    <div style={{ fontSize: "11px", color: "#64748b", fontWeight: "700", textTransform: "uppercase", marginBottom: "12px", borderBottom: "1px solid #e2e8f0", paddingBottom: "8px" }}>Bank Details</div>
                     <div style={{ display: "grid", gridTemplateColumns: "100px 1fr", gap: "8px", fontSize: "12px", color: "#475569" }}>
                       <div style={{ fontWeight: "600" }}>Account Name:</div><div>{bank.accName || "-"}</div>
                       <div style={{ fontWeight: "600" }}>Account No:</div><div>{bank.accNo || "-"}</div>
@@ -999,7 +1024,7 @@ export default function InvoiceGenerator() {
                         <span>IGST</span><span>{currSymbol}{fmtINR(calculatedTotals.igstStr)}</span>
                       </div>
                     )}
-                    <div style={{ display: "flex", justifyContent: "space-between", marginTop: "12px", paddingTop: "12px", borderTop: "2px solid var(--text-primary)", fontSize: "18px", fontWeight: "800", color: "var(--bg-tertiary)" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", marginTop: "12px", paddingTop: "12px", borderTop: "2px solid #0f172a", fontSize: "18px", fontWeight: "800", color: "#0f172a" }}>
                       <span>Total Amount</span>
                       <span>{currSymbol}{fmtINR(calculatedTotals.finalTotalStr)}</span>
                     </div>
@@ -1007,15 +1032,15 @@ export default function InvoiceGenerator() {
                 </div>
 
                 {/* Terms / MSME Rule */}
-                <div data-pdf-boundary="terms-qr" style={{ padding: "20px", background: seller.udyam ? "rgba(0,118,255,0.05)" : "var(--text-primary)", border: seller.udyam ? "1px solid rgba(0,118,255,0.2)" : "1px solid var(--text-primary)", borderRadius: "8px", marginBottom: "60px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div data-pdf-boundary="terms-qr" style={{ padding: "20px", background: seller.udyam ? "rgba(0,118,255,0.05)" : "#f8fafc", border: seller.udyam ? "1px solid rgba(0,118,255,0.2)" : "1px solid #e2e8f0", borderRadius: "8px", marginBottom: "60px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <div style={{ flex: 1, paddingRight: "20px" }}>
-                    <div style={{ fontSize: "11px", color: seller.udyam ? "#0076ff" : "var(--text-secondary)", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Terms & Conditions</div>
+                    <div style={{ fontSize: "11px", color: seller.udyam ? "#0076ff" : "#64748b", fontWeight: "700", textTransform: "uppercase", marginBottom: "8px" }}>Terms & Conditions</div>
                     <p style={{ fontSize: "12px", color: "#475569", margin: 0, whiteSpace: "pre-wrap", lineHeight: "1.6" }}>
                       {finalNotes}
                     </p>
                   </div>
                   {bank.upi && currency === "INR" && (
-                    <div style={{ textAlign: "center", background: "#fff", padding: "10px", borderRadius: "8px", border: "1px solid var(--text-primary)" }}>
+                    <div style={{ textAlign: "center", background: "#fff", padding: "10px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
                       {(() => {
                         const upiRes = buildUpiPaymentUri({
                           payeeAddress: bank.upi,

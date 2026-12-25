@@ -3,6 +3,7 @@ import { getMdxPages } from '../../lib/mdx';
 import { generateMetadata } from '../../lib/seo';
 import { SchemaScript, generateBreadcrumbSchema } from '../../lib/schema';
 import { formatSafeDate } from '../../lib/dateUtils';
+import Navbar from '../../components/Navbar';
 
 export const metadata = generateMetadata({
   title: 'KaroTools Blog | Tax & Business Guides for Indian Freelancers',
@@ -34,22 +35,7 @@ export default function BlogIndex() {
         <div style={{ position: "absolute", top: "-10%", left: "-10%", width: "60%", height: "60%", background: "radial-gradient(circle, rgba(0,118,255, 0.05) 0%, transparent 60%)", filter: "blur(60px)" }} />
       </div>
 
-      <nav className="glass-panel" style={{ position: "sticky", top: 0, zIndex: 100, padding: "10px 24px", minHeight: "70px", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center", justifyContent: "space-between", background: "rgba(255, 255, 255, 0.02)", borderBottom: "1px solid rgba(255, 255, 255, 0.06)", backdropFilter: "blur(24px)" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto", width: "100%", display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center", justifyContent: "space-between" }}>
-          <Link href="/" style={{ textDecoration: "none" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }}>
-              <img src="/logo.png" alt="KaroTools Logo" style={{ height: "56px", margin: "0 -24px 0 0", objectFit: "contain", position: "relative", zIndex: 10 }} />
-              <span style={{ fontSize: "22px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)" }}>
-                Karo<span style={{ background: "linear-gradient(135deg, #0076ff, #005ae6)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Tools</span>
-              </span>
-            </div>
-          </Link>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", flexShrink: 0 }}>
-            <Link href="/guides" style={{ color: "var(--text-primary)", textDecoration: "none", fontSize: "14px", fontWeight: "600", display: "flex", alignItems: "center", whiteSpace: "nowrap" }}>All Guides</Link>
-            <Link href="/" style={{ padding: "8px 16px", borderRadius: "8px", background: "var(--glass-bg)", border: "1px solid var(--border-color)", color: "var(--text-primary)", textDecoration: "none", fontSize: "14px", fontWeight: "600" }}>Home</Link>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       <main style={{ maxWidth: "1000px", margin: "0 auto", padding: "64px 24px 100px", position: "relative", zIndex: 1 }}>
         <header style={{ textAlign: "center", marginBottom: "64px" }}>

@@ -44,7 +44,7 @@ export default function Page() {
           <h2 style={{ fontSize: "24px", fontWeight: "800", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)", marginBottom: "16px", marginTop: "32px" }}>Assumptions & Methodology</h2>
           <ul style={{ color: "var(--text-secondary)", fontSize: "15px", lineHeight: 1.8, paddingLeft: "20px", marginBottom: "32px" }}>
             <li style={{ marginBottom: "8px" }}><strong>Tax Slabs:</strong> Applies the latest New Tax Regime slab rates for FY 2026-27 (AY 2027-28) as per the Finance Act.</li>
-            <li style={{ marginBottom: "8px" }}><strong>Rebates:</strong> Automatically calculates Section 87A rebate for net taxable income up to ₹7,00,000 in the New Tax Regime.</li>
+            <li style={{ marginBottom: "8px" }}><strong>Rebates:</strong> Automatically calculates Section 87A rebate for net taxable income up to ₹12,00,000 in the New Tax Regime (with marginal relief above ₹12L).</li>
             <li style={{ marginBottom: "8px" }}><strong>Cess & Surcharge:</strong> Includes the mandatory 4% Health & Education Cess. Surcharge is applied automatically if income crosses ₹50 Lakhs.</li>
             <li style={{ marginBottom: "8px" }}><strong>Limitations:</strong> This tool provides an estimate based on basic inputs. It does not account for complex capital gains, foreign assets, or intricate set-offs of carried forward losses.</li>
             <li style={{ marginBottom: "8px" }}><strong>Sources:</strong> Calculations are based on guidelines published by the <a href="https://incometaxindia.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#38bdf8", textDecoration: "none" }}>Income Tax Department of India</a>.</li>
@@ -54,7 +54,7 @@ export default function Page() {
 
           <h3 style={{ fontSize: "20px", fontWeight: "700", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)", marginBottom: "16px" }}>What is the difference between Old and New Tax Regimes?</h3>
           <p style={{ color: "var(--text-secondary)", fontSize: "15px", lineHeight: 1.8, marginBottom: "24px" }}>
-            Under the Old Tax Regime, you can claim deductions like 80C (up to ₹1.5L for LIC, PPF, ELSS), 80D (Health Insurance), and HRA. The New Tax Regime offers lower tax rates but does not allow most of these deductions. For FY 2026-27, the New Tax Regime is the default, and it provides a full tax rebate for income up to ₹7,00,000 under Section 87A. For most freelancers without significant investments, the new regime is highly beneficial.
+            Under the Old Tax Regime, you can claim deductions like 80C (up to ₹1.5L for LIC, PPF, ELSS), 80D (Health Insurance), and HRA. The New Tax Regime offers lower tax rates but does not allow most of these deductions. For FY 2026-27, the New Tax Regime is the default, and it provides a full tax rebate for income up to ₹12,00,000 under Section 87A. For most freelancers without significant investments, the new regime is highly beneficial.
           </p>
 
           <h3 style={{ fontSize: "20px", fontWeight: "700", fontFamily: "'Plus Jakarta Sans',sans-serif", color: "var(--text-primary)", marginBottom: "16px" }}>How does Section 44ADA benefit freelancers?</h3>
@@ -80,7 +80,7 @@ export default function Page() {
         { name: "Tax Calculator Hub", url: "https://karotools.in/tax-calculator" }
       ])} />
       <SchemaScript schema={generateFAQSchema([
-        { question: "What is the difference between Old and New Tax Regimes?", answer: "Under the Old Tax Regime, you can claim deductions like 80C, 80D, and HRA. The New Tax Regime offers lower tax rates but does not allow most deductions. For FY 2026-27, the New Tax Regime is the default and provides a full tax rebate for income up to ₹7,00,000 under Section 87A." },
+        { question: "What is the difference between Old and New Tax Regimes?", answer: "Under the Old Tax Regime, you can claim deductions like 80C, 80D, and HRA. The New Tax Regime offers lower tax rates but does not allow most deductions. For FY 2026-27, the New Tax Regime is the default and provides a full tax rebate for income up to ₹12,00,000 under Section 87A." },
         { question: "How does Section 44ADA benefit freelancers?", answer: "Section 44ADA allows specific professionals to declare exactly 50% of their gross receipts as profit without maintaining detailed books. This is a massive compliance relief if gross receipts are under ₹75 Lakhs." },
         { question: "When should I pay Advance Tax?", answer: "If your total estimated tax liability exceeds ₹10,000 after TDS, you must pay Advance Tax in four installments (June, September, December, March) to avoid 1% monthly penalty." }
       ])} />

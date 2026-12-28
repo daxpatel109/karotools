@@ -311,7 +311,7 @@ export default function Home({ children }) {
         @keyframes gradientShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
         @keyframes borderGlow { 0%,100%{box-shadow:0 0 20px rgba(0,118,255,0.2)} 50%{box-shadow:0 0 40px rgba(0,118,255,0.5)} }
 
-        input::placeholder { color: #1e293b; }
+        input::placeholder { color: var(--text-secondary); }
         .nav-btn:hover { color: var(--text-primary) !important; background: var(--glass-border) !important; }
         .search-box:focus { border-color: rgba(0,118,255,0.5) !important; box-shadow: 0 0 0 4px rgba(0,118,255,0.08) !important; outline: none; background: var(--glass-border) !important; }
         .filter-chip:hover { background: var(--glass-border) !important; color: var(--text-primary) !important; }
@@ -345,13 +345,13 @@ export default function Home({ children }) {
       <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, backgroundImage: "radial-gradient(circle, var(--glass-bg) 1px, transparent 1px)", backgroundSize: "30px 30px" }} />
 
       {/* ── HEADER & NAVBAR ─────────────────────────────────── */}
-      <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, height: 72, background: scrolled ? "rgba(2,6,23,0.95)" : "transparent", backdropFilter: scrolled ? "blur(24px)" : "none", borderBottom: scrolled ? "1px solid var(--glass-bg)" : "none", transition: "all 0.4s ease", animation: "slideDown 0.6s ease" }}>
+      <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 1000, height: 72, background: scrolled ? "var(--bg-primary)" : "transparent", backdropFilter: scrolled ? "blur(24px)" : "none", borderBottom: scrolled ? "1px solid var(--border-color)" : "none", transition: "all 0.4s ease", animation: "slideDown 0.6s ease" }}>
         <Navbar />
       </header>
 
       {/* ── MOBILE MENU OVERLAY ────────────────────────────────── */}
       {isMobileMenuOpen && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 2000, background: "rgba(2,6,23,0.98)", backdropFilter: "blur(20px)", display: "flex", flexDirection: "column", animation: "slideDown 0.3s ease" }}>
+        <div style={{ position: "fixed", inset: 0, zIndex: 2000, background: "var(--bg-primary)", backdropFilter: "blur(20px)", display: "flex", flexDirection: "column", animation: "slideDown 0.3s ease" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 5vw", height: 72, borderBottom: "1px solid var(--glass-bg)" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>

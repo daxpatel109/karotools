@@ -1,9 +1,10 @@
 .scroll-path-section {
   position: relative;
-  background-color: #020617;
+  background-color: var(--bg-primary);
   padding: 80px 5vw;
   overflow: hidden;
-  color: #f8fafc;
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Background glows */
@@ -51,11 +52,11 @@
   font-weight: 800;
   margin-bottom: 16px;
   line-height: 1.1;
-  color: #f8fafc;
+  color: var(--text-primary);
 }
 
 .scroll-path-header .subtitle-text {
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: clamp(16px, 3vw, 18px);
   max-width: 600px;
   margin: 0 auto;
@@ -98,20 +99,21 @@
 /* Individual Card */
 .path-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--card-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--card-border);
   border-radius: 24px;
   padding: 32px;
   width: 38%;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: var(--card-shadow);
 }
 
 .path-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(99,102,241,0.4);
+  border-color: rgba(0, 118, 255, 0.45);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .path-card-left {
@@ -154,11 +156,11 @@
   font-size: 24px;
   font-weight: 800;
   margin-bottom: 12px;
-  color: #f1f5f9;
+  color: var(--text-primary);
 }
 
 .path-card p {
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 16px;
   line-height: 1.6;
   margin: 0;

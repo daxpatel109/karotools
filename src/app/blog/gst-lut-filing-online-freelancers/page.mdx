@@ -1,0 +1,269 @@
+import ArticleLayout from '../../../components/article/ArticleLayout';
+import { generateMetadata } from '../../../lib/seo';
+import { generateFAQSchema, generateHowToSchema } from '../../../lib/schema';
+import Link from 'next/link';
+
+export const metadataObj = {
+  title: "GST LUT Filing Online for Freelancers (2027 Guide)",
+  description: "Learn how Indian freelancers can file GST LUT Form RFD-11 online in 2026–2027. Explore eligibility, documents, filing steps, validity, renewal and FAQs.",
+  path: "/blog/gst-lut-filing-online-freelancers",
+  datePublished: "2026-12-28",
+  dateModified: "2026-12-28",
+  author: "Dax Patel",
+  keywords: [
+    "GST LUT Filing Online",
+    "GST LUT for Freelancers",
+    "GST LUT Form RFD-11",
+    "How to File LUT in GST Portal",
+    "LUT Filing for Export of Services",
+    "GST LUT Validity",
+    "GST LUT Renewal",
+    "LUT Without Payment of IGST",
+    "How to file GST LUT online in India",
+    "GST LUT filing for software developers in India"
+  ],
+  schemas: [
+    generateHowToSchema({
+      name: "How to File GST LUT (Form RFD-11) Online on the GST Portal",
+      description: "Step-by-step process for Indian freelancers to file Form GST RFD-11 on gst.gov.in for exporting services without paying IGST.",
+      steps: [
+        { name: "Log in to GST Portal", text: "Log in at gst.gov.in with your GSTIN username and password." },
+        { name: "Open Furnish Letter of Undertaking", text: "Go to Services > User Services > Furnish Letter of Undertaking (LUT)." },
+        { name: "Select Financial Year", text: "Choose the financial year (e.g. 2026–27 or 2027–28) from the dropdown." },
+        { name: "Complete Declarations & Witnesses", text: "Tick the self-declarations and enter the name, address, and occupation of two independent witnesses plus place of filing." },
+        { name: "Sign, File & Download ARN", text: "Preview, sign with EVC or DSC, submit Form RFD-11, and download the ARN acknowledgement PDF." }
+      ]
+    }),
+    generateFAQSchema([
+      {
+        question: "Is LUT mandatory for export of services?",
+        answer: "Not in every case. A registered exporter who wants to export without paying IGST must file an LUT or bond. Otherwise, IGST is payable, with a refund claim where permitted."
+      },
+      {
+        question: "How can freelancers file LUT under GST for foreign clients?",
+        answer: "Log in to the GST portal, open Furnish Letter of Undertaking, select the year, complete the declarations and witness fields, and sign with EVC or DSC. One LUT covers all your eligible foreign clients for that GSTIN and year."
+      },
+      {
+        question: "Do software developers need a separate LUT?",
+        answer: "No. GST LUT filing for software developers in India uses the same Form RFD-11 as other exporters."
+      },
+      {
+        question: "Can I file an LUT in the middle of the year?",
+        answer: "Yes. A new registrant or first-time exporter can file at any point, ideally before raising the first export invoice. It still expires on 31 March."
+      },
+      {
+        question: "How long does LUT approval take?",
+        answer: "Under CBIC Circular 40/14/2018-GST, the LUT is deemed accepted when the online ARN is generated. It can later be rejected if the exporter was not eligible."
+      }
+    ])
+  ]
+};
+
+export const metadata = generateMetadata(metadataObj);
+
+export default function Page({ children }) {
+  return <ArticleLayout meta={metadataObj}>{children}</ArticleLayout>;
+}
+
+If you are a GST-registered freelancer billing clients abroad, one short online form lets you invoice without charging IGST or paying it from your own pocket. It is the **Letter of Undertaking (LUT)**. This guide covers **GST LUT filing online** from eligibility to acknowledgement, plus the rules that apply after you file.
+
+<div style={{ background: "rgba(56,189,248,0.05)", border: "1px solid rgba(56,189,248,0.2)", borderRadius: "12px", padding: "20px", margin: "24px 0" }}>
+  <h3 style={{ margin: "0 0 12px 0", color: "#38bdf8", fontSize: "18px", fontWeight: "700" }}>⚡ Quick Answer</h3>
+  <ul style={{ margin: 0, paddingLeft: "20px", color: "var(--text-secondary)", lineHeight: "1.7" }}>
+    <li><strong>Form:</strong> GST RFD-11</li>
+    <li><strong>Where:</strong> <code>gst.gov.in</code> → Services → User Services → Furnish Letter of Undertaking (LUT)</li>
+    <li><strong>Government fee:</strong> None (100% Free)</li>
+    <li><strong>When:</strong> Before your first export invoice of the financial year</li>
+    <li><strong>Valid for:</strong> One financial year (an FY 2026–27 LUT ends on 31 March 2027)</li>
+    <li><strong>Proof:</strong> ARN and a downloadable acknowledgement PDF</li>
+  </ul>
+</div>
+
+<div style={{ background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "12px", padding: "20px", margin: "24px 0" }}>
+  <h3 style={{ margin: "0 0 12px 0", color: "var(--text-primary)", fontSize: "16px", fontWeight: "700" }}>Table of Contents</h3>
+  <ul style={{ margin: 0, paddingLeft: "20px", color: "#38bdf8", lineHeight: "1.8" }}>
+    <li><a href="#what-is-lut" style={{ color: "#38bdf8", textDecoration: "none" }}>1. What Is GST LUT (Letter of Undertaking) & Form RFD-11?</a></li>
+    <li><a href="#eligibility" style={{ color: "#38bdf8", textDecoration: "none" }}>2. Why Do Freelancers Need GST LUT & Who Is Eligible?</a></li>
+    <li><a href="#documents" style={{ color: "#38bdf8", textDecoration: "none" }}>3. Documents and Details Required for GST LUT Filing</a></li>
+    <li><a href="#step-by-step" style={{ color: "#38bdf8", textDecoration: "none" }}>4. How to File GST LUT Online on the GST Portal (Step-by-Step)</a></li>
+    <li><a href="#acknowledgement" style={{ color: "#38bdf8", textDecoration: "none" }}>5. How to Download GST LUT Acknowledgement (ARN)?</a></li>
+    <li><a href="#rule-96a" style={{ color: "#38bdf8", textDecoration: "none" }}>6. Rule 96A Export Invoice Declaration, e-FIRA & GSTR-1 Reporting</a></li>
+    <li><a href="#validity-2027" style={{ color: "#38bdf8", textDecoration: "none" }}>7. GST LUT Validity and Renewal Rules for 2027</a></li>
+    <li><a href="#lut-vs-igst" style={{ color: "#38bdf8", textDecoration: "none" }}>8. LUT vs Paying IGST: Which Option Should Freelancers Choose?</a></li>
+    <li><a href="#mistakes" style={{ color: "#38bdf8", textDecoration: "none" }}>9. Common GST LUT Filing Mistakes to Avoid</a></li>
+    <li><a href="#faq" style={{ color: "#38bdf8", textDecoration: "none" }}>10. Frequently Asked Questions About GST LUT</a></li>
+  </ul>
+</div>
+
+<h2 id="what-is-lut">What Is GST LUT (Letter of Undertaking) & Form RFD-11?</h2>
+
+A GST LUT is your written undertaking to the government that you will meet the export conditions. In return, you can supply under LUT without payment of IGST.
+
+Exports are a **zero-rated supply** under <a href="https://cbic-gst.gov.in/hindi/IGST-bill-e.html" target="_blank" rel="noopener noreferrer">Section 16 of the IGST Act</a>. Zero-rated does not mean you can ignore GST. A registered exporter generally takes one of two routes:
+
+- Export under LUT (or bond) without paying IGST, and claim a refund of eligible unused input tax credit.
+- Pay IGST on the export and claim a refund, where this route is permitted.
+
+Form RFD-11 is the GST LUT form you submit on the portal. Under <a href="https://cbic-gst.gov.in/pdf/circularno-40-cgst.pdf" target="_blank" rel="noopener noreferrer">CBIC Circular No. 40/14/2018-GST</a>, an online LUT is treated as accepted once the ARN is generated. You do not need to submit physical documents to the tax office.
+
+<h2 id="eligibility">Why Do Freelancers Need GST LUT & Who Is Eligible?</h2>
+
+Without an LUT, an export invoice of ₹1,00,000 for a service taxed at 18% means paying ₹18,000 IGST and waiting for a refund. With an LUT, that cash stays in your business.
+
+LUT filing for export of services suits software developers, designers, writers, consultants, video editors and marketers with overseas clients. You can file if:
+- You have an active GSTIN.
+- You make zero-rated supplies, meaning exports or supplies to an SEZ unit or developer.
+- You have not been prosecuted for tax evasion of ₹2.5 crore or more.
+
+You cannot file an LUT without GST registration. For service providers, registration generally becomes compulsory when aggregate turnover, including exports, crosses ₹20 lakh (₹10 lakh in certain special category states). Other compulsory registration rules can also apply. If you need a GSTIN, read our <Link href="/guides/how-to-register-gst-online">GST Registration Guide</Link>.
+
+<h3>5 Mandatory Conditions for Export of Services (IGST Act Sec 2(6))</h3>
+
+All five must be met:
+1. The supplier is located in India.
+2. The recipient is located outside India.
+3. The place of supply is outside India.
+4. Payment is received in convertible foreign exchange, or in Indian rupees where the RBI permits.
+5. Supplier and recipient are not merely two establishments of the same person.
+
+A foreign client alone does not make a service an export. Check the place of supply, especially for work tied to a location in India. If you act as an intermediary or agent, note that the rule changed from 30 March 2026 (with the omission of Section 13(8)(b) under the Finance Act, 2026), so confirm the treatment by invoice date. For a wider view, see <Link href="/blog/working-for-us-clients-from-india-taxes-gst">Working for US Clients from India (Taxes & GST)</Link>.
+
+<h2 id="documents">Documents and Details Required for GST LUT Filing</h2>
+
+The documents required for GST LUT filing are few. Keep these ready:
+- GST portal username and password
+- GSTIN and legal name (filled in automatically after login)
+- The financial year you are filing for
+- Name, address and occupation of two independent and reliable witnesses
+- Place of filing
+- Authorised signatory details, with OTP access for EVC or a registered DSC
+- A previous manually approved LUT, only if you want it recorded online (optional, one file up to 2 MB)
+
+A client contract, IEC or bank remittance proof is not part of the usual online LUT form. Keep your contracts and payment records anyway, because they support the export claim later.
+
+<h2 id="step-by-step">How to File GST LUT Online on the GST Portal (Step-by-Step)</h2>
+
+Here is how to file LUT in the GST portal:
+
+1. Log in at `gst.gov.in` with your username and password.
+2. Open the form from **Services → User Services → Furnish Letter of Undertaking (LUT)**.
+3. Choose the financial year from the dropdown.
+4. Upload a previous LUT only if it applies to you.
+5. Tick all the self-declarations.
+6. Enter both witnesses and the place of filing.
+7. Save and preview the application.
+8. Sign and file using EVC or DSC.
+9. Note the ARN and download the acknowledgement.
+
+You can save an unfinished application for 15 days. Find it under **Services → User Services → My Saved Applications**. The <a href="https://tutorial.gst.gov.in/userguide/refund/Furnishing_of_Letter_of_Undertaking_for_Export_of_Goods_or_Services.htm" target="_blank" rel="noopener noreferrer">official GST Portal LUT User Guide</a> answers further portal questions.
+
+<h3>Selecting the Financial Year (FY 2026–27 / FY 2027–28)</h3>
+
+Pick the year in which you will raise the export invoices. For an invoice dated between **1 April 2026 and 31 March 2027**, choose **2026–27**. For invoices from **1 April 2027**, you need an LUT for **2027–28**. File it once that year appears in the dropdown.
+
+<h3>Witness Details, Self-Declaration & EVC/DSC Verification</h3>
+
+The declarations confirm that you will complete exports within the allowed time, follow GST law, and pay IGST with interest if you fail to meet the conditions. Read them before ticking.
+
+Enter accurate details for two witnesses. They should be independent people who know they are being named.
+
+Select the authorised signatory, then verify. EVC uses a one-time password and is the simple choice for most individual freelancers. DSC uses a digital signature certificate and is required for companies and LLPs.
+
+<h2 id="acknowledgement">How to Download GST LUT Acknowledgement (ARN)?</h2>
+
+After successful filing, the portal generates an ARN and sends confirmation by SMS and email. Download the acknowledgement PDF from the confirmation screen. To find your filing later, go to **Services → User Services → View My Submitted LUTs**. Save the PDF with that year’s invoices.
+
+<h2 id="rule-96a">Rule 96A Export Invoice Declaration, e-FIRA & GSTR-1 Reporting</h2>
+
+- **Invoice declaration:** Rule 96A creates the LUT obligation, while Rule 46 sets out the invoice wording. Add this endorsement to each export invoice under LUT:
+
+> *SUPPLY MEANT FOR EXPORT UNDER LETTER OF UNDERTAKING WITHOUT PAYMENT OF INTEGRATED TAX*
+
+Also show your **LUT ARN** as good practice. Create your invoice with our <Link href="/invoice-generator">GST Invoice Generator (with 0% LUT Toggle)</Link>.
+
+- **Payment deadline:** For services, Rule 96A requires payment within one year of the invoice date, or within the period allowed under FEMA (including RBI-permitted extensions), whichever is later. If it does not arrive, IGST plus interest is payable within 15 days after that, unless the Commissioner allows more time. FEMA has its own, often shorter, realisation deadline, so track both with your bank.
+- **e-FIRA / FIRC:** Keep the e-FIRA, FIRC or equivalent bank proof for every receipt and match it to the invoice. If you are paid through a marketplace, record the gross invoice, platform fee and net receipt separately. Our <Link href="/upwork-fiverr-fee-calculator-india">Fiverr & Upwork Fee Calculator</Link> helps you estimate the deductions.
+- **GST returns:** Report export invoices in **GSTR-1 Table 6A** as exports without payment of tax. Show the value as a zero-rated supply in **GSTR-3B Table 3.1(b)**. Filing an LUT does not replace your returns.
+
+<h2 id="validity-2027">GST LUT Validity and Renewal Rules for 2027</h2>
+
+GST LUT validity runs for the financial year selected. It expires on **31 March** even if you filed it late in the year, and it does not renew automatically.
+
+<div style={{ overflowX: "auto", margin: "24px 0", borderRadius: "12px", border: "1px solid var(--glass-border)", background: "var(--glass-bg)" }}>
+  <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "14px", minWidth: "520px" }}>
+    <thead>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)", background: "rgba(56,189,248,0.08)" }}>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>Point</th>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>FY 2026–27</th>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>FY 2027–28</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Invoice period</strong></td><td style={{ padding: "12px 16px" }}>1 April 2026 – 31 March 2027</td><td style={{ padding: "12px 16px" }}>1 April 2027 – 31 March 2028</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>LUT needed</strong></td><td style={{ padding: "12px 16px" }}>RFD-11 for 2026–27</td><td style={{ padding: "12px 16px" }}>A fresh RFD-11 for 2027–28</td></tr>
+      <tr><td style={{ padding: "12px 16px" }}><strong>What to do now</strong></td><td style={{ padding: "12px 16px" }}>File before your next export invoice if not done</td><td style={{ padding: "12px 16px" }}>File before your first export invoice from 1 April 2027</td></tr>
+    </tbody>
+  </table>
+</div>
+
+GST LUT renewal simply means filing a new RFD-11. To renew for FY 2027–28, follow the same steps and select the new year. Set a reminder for March 2027.
+
+**Missed filing?** File immediately. <a href="https://cbic-gst.gov.in/pdf/01012022-CGST-Rules-2017-amended-Part-B.pdf" target="_blank" rel="noopener noreferrer">CBIC’s IGST and rules framework</a> expects the LUT before export. CBIC Circular No. 37/11/2018-GST does allow a delay to be condoned depending on the facts, but do not treat this as automatic. Speak to a tax professional about invoices already raised.
+
+<h2 id="lut-vs-igst">LUT vs Paying IGST: Which Option Should Freelancers Choose?</h2>
+
+<div style={{ overflowX: "auto", margin: "24px 0", borderRadius: "12px", border: "1px solid var(--glass-border)", background: "var(--glass-bg)" }}>
+  <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "14px", minWidth: "520px" }}>
+    <thead>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)", background: "rgba(56,189,248,0.08)" }}>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>Factor</th>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>Export under LUT</th>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>Export with IGST payment</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>IGST paid upfront</strong></td><td style={{ padding: "12px 16px" }}>No</td><td style={{ padding: "12px 16px" }}>Yes</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Refund</strong></td><td style={{ padding: "12px 16px" }}>Eligible unused input tax credit</td><td style={{ padding: "12px 16px" }}>IGST paid on exports</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Cash flow</strong></td><td style={{ padding: "12px 16px" }}>Better</td><td style={{ padding: "12px 16px" }}>Money is blocked until refund</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Yearly filing</strong></td><td style={{ padding: "12px 16px" }}>RFD-11</td><td style={{ padding: "12px 16px" }}>No LUT needed</td></tr>
+      <tr><td style={{ padding: "12px 16px" }}><strong>Payment conditions</strong></td><td style={{ padding: "12px 16px" }}>Rule 96A applies</td><td style={{ padding: "12px 16px" }}>Export conditions still apply</td></tr>
+    </tbody>
+  </table>
+</div>
+
+Most service freelancers find the LUT route easier on cash flow. The IGST route may be worth reviewing with a CA if you have significant input tax credit, particularly on capital goods.
+
+**Why IGST and not CGST plus SGST?** Exports are treated as inter-State supplies. Our <Link href="/guides/igst-vs-cgst-explained-india">IGST vs CGST vs SGST Guide</Link> explains the difference, and the <Link href="/gst-calculator">Free GST Calculator</Link> shows the amount at stake.
+
+<h2 id="mistakes">Common GST LUT Filing Mistakes to Avoid</h2>
+
+- **Using last year’s LUT:** Each financial year needs a new filing.
+- **Selecting the wrong year:** Check the dropdown before signing.
+- **Saving but not filing:** A saved draft has no ARN.
+- **Leaving out the invoice endorsement:** Add it to every export invoice under LUT.
+- **Treating every foreign payment as an export:** Test all five conditions.
+- **Ignoring unpaid invoices:** Track the Rule 96A and FEMA dates.
+- **Skipping returns:** Your GSTR-1 and GSTR-3B should agree with your invoices.
+
+<h2 id="faq">Frequently Asked Questions About GST LUT</h2>
+
+**Is LUT mandatory for export of services?**  
+Not in every case. A registered exporter who wants to export without paying IGST must file an LUT or bond. Otherwise, IGST is payable, with a refund claim where permitted.
+
+**How can freelancers file LUT under GST for foreign clients?**  
+Log in to the GST portal, open Furnish Letter of Undertaking, select the year, complete the declarations and witness fields, and sign with EVC or DSC. One LUT covers all your eligible foreign clients for that GSTIN and year.
+
+**Do software developers need a separate LUT?**  
+No. GST LUT filing for software developers in India uses the same Form RFD-11 as other exporters.
+
+**Can I file an LUT in the middle of the year?**  
+Yes. A new registrant or first-time exporter can file at any point, ideally before raising the first export invoice. It still expires on 31 March.
+
+**How long does LUT approval take?**  
+Under Circular 40/14/2018-GST, the LUT is deemed accepted when the online ARN is generated. It can later be rejected if the exporter was not eligible.
+
+<h2>Conclusion</h2>
+
+GST LUT filing is quick, free and worth doing before you invoice. Confirm that your work qualifies as an export, file RFD-11, save the ARN, add the invoice endorsement and keep your payment proof. Then put FY 2027–28 renewal on your calendar.
+
+*This article is general information, not legal or tax advice. Rules can change, so check the current position on the GST portal or with a chartered accountant.*

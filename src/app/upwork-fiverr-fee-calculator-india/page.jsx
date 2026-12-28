@@ -4,24 +4,24 @@ import Link from "next/link";
 import Navbar from "../../components/Navbar";
 
 export const metadata = {
-  title: "Upwork & Fiverr Fee Calculator India | KaroTools",
-  description: "Calculate Upwork and Fiverr fees and see how much you actually take home as an Indian freelancer. Compare platform fees and your net earnings.",
+  title: "Fiverr & Upwork Fee Calculator India – Exact INR Payout | KaroTools",
+  description: "Free Fiverr fee calculator & Upwork fee calculator for Indian freelancers. Calculate 20% / 10% platform fees, GST, 194O TDS, and FX markup to see your exact INR take-home.",
   alternates: {
     canonical: "https://karotools.in/upwork-fiverr-fee-calculator-india",
   },
   openGraph: {
-    title: "Upwork & Fiverr Fee Calculator India | KaroTools",
-    description: "Calculate Upwork and Fiverr fees and see how much you actually take home as an Indian freelancer. Compare platform fees and your net earnings.",
+    title: "Fiverr & Upwork Fee Calculator India – Exact INR Payout | KaroTools",
+    description: "Free Fiverr fee calculator & Upwork fee calculator for Indian freelancers. Calculate 20% / 10% platform fees, GST, 194O TDS, and FX markup to see your exact INR take-home.",
     url: "https://karotools.in/upwork-fiverr-fee-calculator-india",
     siteName: "KaroTools",
-    images: [{ url: "https://karotools.in/og-image.png", width: 1200, height: 630, alt: "Upwork & Fiverr Fee Calculator India" }],
+    images: [{ url: "https://karotools.in/og-image.png", width: 1200, height: 630, alt: "Fiverr & Upwork Fee Calculator India" }],
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Upwork & Fiverr Fee Calculator India | KaroTools",
-    description: "Calculate Upwork and Fiverr fees and see how much you actually take home as an Indian freelancer. Compare platform fees and your net earnings.",
+    title: "Fiverr & Upwork Fee Calculator India – Exact INR Payout | KaroTools",
+    description: "Free Fiverr fee calculator & Upwork fee calculator for Indian freelancers. Calculate 20% / 10% platform fees, GST, 194O TDS, and FX markup to see your exact INR take-home.",
     images: ["https://karotools.in/og-image.png"],
   },
 };

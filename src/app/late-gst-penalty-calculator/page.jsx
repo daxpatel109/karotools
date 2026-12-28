@@ -5,10 +5,10 @@ import { generateFAQSchema, SchemaScript, generateSoftwareSchema, generateBreadc
 import Link from "next/link";
 
 export const metadata = generateMetadata({
-  title: "GST Late Fee Calculator India: Calculate Penalty & Interest",
-  description: "Calculate GST late filing fees (₹50/₹20 per day) and 18% interest on delayed GSTR-1, GSTR-3B, or Nil returns. Free penalty calculator for Indian freelancers.",
+  title: "GST Late Fee & Penalty Calculator India (2026–27) | GSTR-1 & 3B",
+  description: "Calculate GST late filing fees (₹50/day Normal, ₹20/day Nil) and 18% Section 50 interest on delayed GSTR-1 or GSTR-3B returns instantly for 2026–2027.",
   path: "/late-gst-penalty-calculator",
-  keywords: ["gst late fee calculator india", "gst late payment penalty interest", "gst return filing due date 2026", "gst late fee for nil return"]
+  keywords: ["gst late fee calculator india", "gst late payment penalty interest", "gst return filing due date 2026", "gst return filing due date 2027", "gst late fee for nil return"]
 });
 
 export default function Page() {

@@ -4,21 +4,24 @@ import { generateFAQSchema } from '../../../lib/schema';
 import Link from 'next/link';
 
 export const metadataObj = {
-  title: "GST Return Due Dates 2026: GSTR-1 & GSTR-3B Calendar",
-  description: "Check GST return due dates for 2026 including GSTR-1, GSTR-3B, CMP-08 and GSTR-4. Learn filing frequency, late fees, interest and penalties in simple language.",
+  title: "GST Return Due Dates 2026–2027: GSTR-1, GSTR-3B & GSTR-9 Calendar",
+  description: "Updated CBIC GST return due dates for 2026 & 2027: GSTR-1 (11th/13th), GSTR-3B (20th/22nd/24th), QRMP IFF & PMT-06, CMP-08, GSTR-4, and GSTR-9/9C annual returns.",
   path: "/blog/gst-return-due-dates-calendar",
-  datePublished: "",
+  datePublished: "2026-10-21",
+  dateModified: "2026-12-28",
   author: "Dax Patel",
   keywords: [
     "gst return filing due date 2026",
+    "gst return due dates 2027",
     "GST return due dates",
     "GSTR-1 due date",
     "GSTR-3B due date",
+    "GSTR-9 due date",
+    "GSTR-9C due date",
+    "QRMP IFF PMT-06 due date",
     "GST return types and due dates",
     "GST late fee for return filing",
-    "GST return filing calendar India",
-    "monthly GST return due date",
-    "quarterly GST return due date"
+    "GST return filing calendar India"
   ],
   schemas: [
     generateFAQSchema([
@@ -47,8 +50,12 @@ export const metadataObj = {
         answer: "CMP-08 is filed by businesses registered under the GST Composition Scheme. It is a quarterly statement-cum-challan to declare details or pay tax."
       },
       {
-        question: "Who files GSTR-4?",
-        answer: "GSTR-4 is the annual return filed by taxpayers opted into the GST Composition Scheme. It is due by the 30th of April following the financial year."
+        question: "Who files GSTR-4 and what is its due date?",
+        answer: "GSTR-4 is the annual return filed by taxpayers opted into the GST Composition Scheme. Under CBIC rules, it is due by 30th June following the end of the financial year."
+      },
+      {
+        question: "What is the GSTR-9 and GSTR-9C annual return due date?",
+        answer: "Under CBIC rules, both GSTR-9 (Annual Return, mandatory if aggregate turnover exceeds ₹2 Crore) and GSTR-9C (Reconciliation Statement, mandatory if aggregate turnover exceeds ₹5 Crore) are due by 31st December following the end of the financial year."
       },
       {
         question: "Can GST return due dates change?",
@@ -90,12 +97,13 @@ If you are a freelancer, consultant, or small business owner, this complete **GS
   <ul style={{ margin: 0, paddingLeft: "20px", color: "#38bdf8", lineHeight: "1.8" }}>
     <li><a href="#what-are-gst-returns" style={{ color: "#38bdf8", textDecoration: "none" }}>1. What Are GST Returns?</a></li>
     <li><a href="#monthly-calendar" style={{ color: "#38bdf8", textDecoration: "none" }}>2. Month-by-Month GST Return Filing Calendar (2026)</a></li>
-    <li><a href="#qrmp-scheme" style={{ color: "#38bdf8", textDecoration: "none" }}>3. Quarterly Returns: QRMP Scheme Due Dates</a></li>
+    <li><a href="#qrmp-scheme" style={{ color: "#38bdf8", textDecoration: "none" }}>3. Quarterly Returns: QRMP Scheme Due Dates (IFF & PMT-06)</a></li>
     <li><a href="#composition-dealers" style={{ color: "#38bdf8", textDecoration: "none" }}>4. CMP-08 & GSTR-4 Due Dates for Composition Dealers</a></li>
-    <li><a href="#late-fee" style={{ color: "#38bdf8", textDecoration: "none" }}>5. GST Late Fee for Delayed Returns</a></li>
-    <li><a href="#interest" style={{ color: "#38bdf8", textDecoration: "none" }}>6. GST Interest on Late Tax Payment</a></li>
-    <li><a href="#how-to-avoid-penalties" style={{ color: "#38bdf8", textDecoration: "none" }}>7. How to Avoid GST Return Filing Penalties</a></li>
-    <li><a href="#faq" style={{ color: "#38bdf8", textDecoration: "none" }}>8. Frequently Asked Questions</a></li>
+    <li><a href="#gstr-9" style={{ color: "#38bdf8", textDecoration: "none" }}>5. GSTR-9 & GSTR-9C Annual Return Due Dates</a></li>
+    <li><a href="#late-fee" style={{ color: "#38bdf8", textDecoration: "none" }}>6. GST Late Fee for Delayed Returns</a></li>
+    <li><a href="#interest" style={{ color: "#38bdf8", textDecoration: "none" }}>7. GST Interest on Late Tax Payment</a></li>
+    <li><a href="#how-to-avoid-penalties" style={{ color: "#38bdf8", textDecoration: "none" }}>8. How to Avoid GST Return Filing Penalties</a></li>
+    <li><a href="#faq" style={{ color: "#38bdf8", textDecoration: "none" }}>9. Frequently Asked Questions</a></li>
   </ul>
 </div>
 
@@ -135,13 +143,41 @@ If you are a regular taxpayer filing monthly returns, mark these dates in your c
   </table>
 </div>
 
+### Month-by-Month GST Return Filing Calendar (2027)
+
+<div style={{ overflowX: "auto", margin: "24px 0", borderRadius: "12px", border: "1px solid var(--glass-border)", background: "var(--glass-bg)" }}>
+  <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "14px", minWidth: "520px" }}>
+    <thead>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)", background: "rgba(56,189,248,0.08)" }}>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>Billing Month</th>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>GSTR-1 Due Date (Sales)</th>
+        <th style={{ padding: "14px 16px", color: "var(--text-primary)", fontWeight: "700" }}>GSTR-3B Due Date (Tax Payment)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>January 2027</strong></td><td style={{ padding: "12px 16px" }}>11th February 2027</td><td style={{ padding: "12px 16px" }}>20th February 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>February 2027</strong></td><td style={{ padding: "12px 16px" }}>11th March 2027</td><td style={{ padding: "12px 16px" }}>20th March 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>March 2027</strong></td><td style={{ padding: "12px 16px" }}>11th April 2027</td><td style={{ padding: "12px 16px" }}>20th April 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>April 2027</strong></td><td style={{ padding: "12px 16px" }}>11th May 2027</td><td style={{ padding: "12px 16px" }}>20th May 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>May 2027</strong></td><td style={{ padding: "12px 16px" }}>11th June 2027</td><td style={{ padding: "12px 16px" }}>20th June 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>June 2027</strong></td><td style={{ padding: "12px 16px" }}>11th July 2027</td><td style={{ padding: "12px 16px" }}>20th July 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>July 2027</strong></td><td style={{ padding: "12px 16px" }}>11th August 2027</td><td style={{ padding: "12px 16px" }}>20th August 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>August 2027</strong></td><td style={{ padding: "12px 16px" }}>11th September 2027</td><td style={{ padding: "12px 16px" }}>20th September 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>September 2027</strong></td><td style={{ padding: "12px 16px" }}>11th October 2027</td><td style={{ padding: "12px 16px" }}>20th October 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>October 2027</strong></td><td style={{ padding: "12px 16px" }}>11th November 2027</td><td style={{ padding: "12px 16px" }}>20th November 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>November 2027</strong></td><td style={{ padding: "12px 16px" }}>11th December 2027</td><td style={{ padding: "12px 16px" }}>20th December 2027</td></tr>
+      <tr><td style={{ padding: "12px 16px" }}><strong>December 2027</strong></td><td style={{ padding: "12px 16px" }}>11th January 2028</td><td style={{ padding: "12px 16px" }}>20th January 2028</td></tr>
+    </tbody>
+  </table>
+</div>
+
 *(Note: Due dates are strictly enforced but may change due to official CBIC notifications or GST portal technical issues. Always consult the official GST portal for real-time extensions.)*
 
 <h2 id="qrmp-scheme">Quarterly Returns: QRMP Scheme Due Dates</h2>
 
-The Quarterly Return Filing and Monthly Payment of Taxes (QRMP) scheme is designed for small businesses and freelancers with an annual aggregate turnover of up to ₹5 Crores. Under this scheme, you file returns quarterly but must pay your estimated tax monthly using form PMT-06.
+The Quarterly Return Filing and Monthly Payment of Taxes (QRMP) scheme is designed for small businesses and freelancers with an annual aggregate turnover of up to ₹5 Crores. Under this scheme, you file returns quarterly, use the optional **IFF (Invoice Furnishing Facility)** by the **13th** of the succeeding month for B2B invoices in the first two months of a quarter, and pay monthly tax via **Form PMT-06** by the **25th** of the succeeding month.
 
-### QRMP GSTR-1 & GSTR-3B Calendar (2026-27)
+### QRMP GSTR-1 & GSTR-3B Calendar (2026–27 & 2027–28)
 
 <div style={{ overflowX: "auto", margin: "24px 0", borderRadius: "12px", border: "1px solid var(--glass-border)", background: "var(--glass-bg)" }}>
   <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: "14px", minWidth: "560px" }}>
@@ -157,7 +193,10 @@ The Quarterly Return Filing and Monthly Payment of Taxes (QRMP) scheme is design
       <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Q1 (Apr-Jun)</strong></td><td style={{ padding: "12px 16px" }}>April, May, June</td><td style={{ padding: "12px 16px" }}>13th July 2026</td><td style={{ padding: "12px 16px" }}>22nd / 24th July 2026</td></tr>
       <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Q2 (Jul-Sep)</strong></td><td style={{ padding: "12px 16px" }}>July, August, September</td><td style={{ padding: "12px 16px" }}>13th October 2026</td><td style={{ padding: "12px 16px" }}>22nd / 24th October 2026</td></tr>
       <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Q3 (Oct-Dec)</strong></td><td style={{ padding: "12px 16px" }}>October, November, December</td><td style={{ padding: "12px 16px" }}>13th January 2027</td><td style={{ padding: "12px 16px" }}>22nd / 24th January 2027</td></tr>
-      <tr><td style={{ padding: "12px 16px" }}><strong>Q4 (Jan-Mar)</strong></td><td style={{ padding: "12px 16px" }}>January, February, March</td><td style={{ padding: "12px 16px" }}>13th April 2027</td><td style={{ padding: "12px 16px" }}>22nd / 24th April 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Q4 (Jan-Mar 2027)</strong></td><td style={{ padding: "12px 16px" }}>January, February, March 2027</td><td style={{ padding: "12px 16px" }}>13th April 2027</td><td style={{ padding: "12px 16px" }}>22nd / 24th April 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Q1 (Apr-Jun 2027)</strong></td><td style={{ padding: "12px 16px" }}>April, May, June 2027</td><td style={{ padding: "12px 16px" }}>13th July 2027</td><td style={{ padding: "12px 16px" }}>22nd / 24th July 2027</td></tr>
+      <tr style={{ borderBottom: "1px solid var(--glass-border)" }}><td style={{ padding: "12px 16px" }}><strong>Q2 (Jul-Sep 2027)</strong></td><td style={{ padding: "12px 16px" }}>July, August, September 2027</td><td style={{ padding: "12px 16px" }}>13th October 2027</td><td style={{ padding: "12px 16px" }}>22nd / 24th October 2027</td></tr>
+      <tr><td style={{ padding: "12px 16px" }}><strong>Q3 (Oct-Dec 2027)</strong></td><td style={{ padding: "12px 16px" }}>October, November, December 2027</td><td style={{ padding: "12px 16px" }}>13th January 2028</td><td style={{ padding: "12px 16px" }}>22nd / 24th January 2028</td></tr>
     </tbody>
   </table>
 </div>
@@ -181,7 +220,14 @@ The Quarterly Return Filing and Monthly Payment of Taxes (QRMP) scheme is design
 If you have opted for the [GST Composition Scheme](/blog/gst-composition-scheme-limits) to reduce your compliance burden, you do not file the standard GSTR-1 or GSTR-3B. Instead, you file a simple statement called Form CMP-08 every quarter, and an annual return called GSTR-4.
 
 - **CMP-08 Due Date:** 18th of the month succeeding the quarter. (e.g., For April-June quarter, it is due by 18th July).
-- **GSTR-4 Due Date:** 30th April following the end of the financial year.
+- **GSTR-4 Due Date:** 30th June following the end of the financial year (e.g., FY 2025–26 GSTR-4 is due 30th June 2026; FY 2026–27 is due 30th June 2027).
+
+<h2 id="gstr-9">GSTR-9 & GSTR-9C Annual Return Due Dates & Thresholds</h2>
+
+In addition to monthly or quarterly filings, regular GST taxpayers must track annual compliance under CBIC rules:
+
+- **GSTR-9 (Annual Return):** Due by **31st December** following the end of the financial year (e.g., **31st December 2026** for FY 2025–26; **31st December 2027** for FY 2026–27). Mandatory if your aggregate annual turnover exceeds **₹2 Crores** (optional below ₹2 Crores).
+- **GSTR-9C (Reconciliation Statement):** Due by **31st December** following the end of the financial year alongside GSTR-9. Mandatory if your aggregate annual turnover exceeds **₹5 Crores**.
 
 <h2 id="late-fee">GST Late Fee for Delayed Returns</h2>
 
@@ -251,6 +297,9 @@ GSTR-1 is a statement of all your outward supplies (sales), showing the invoices
 
 **Who files CMP-08?**  
 CMP-08 is filed by businesses registered under the GST Composition Scheme. It is a quarterly statement-cum-challan to declare details or pay tax.
+
+**What is the GSTR-9 and GSTR-9C due date?**  
+Under CBIC rules, both GSTR-9 (Annual Return, mandatory above ₹2 Crore turnover) and GSTR-9C (Reconciliation Statement, mandatory above ₹5 Crore turnover) are due by **31st December** following the end of the financial year.
 
 **What happens if I miss the GST return due date?**  
 If you miss the due date, you will incur a daily late fee. Additionally, if you have outstanding tax to pay, you will be charged 18% per annum interest on the tax amount.

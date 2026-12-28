@@ -5,8 +5,8 @@ import { generateFAQSchema, SchemaScript, generateSoftwareSchema, generateBreadc
 import Link from "next/link";
 
 export const metadata = generateMetadata({
-  title: "GST Calculator for Freelancers in India | Free Tool — KaroTools",
-  description: "Calculate GST on freelance payments in seconds. Add or remove 18% GST and check your CGST, SGST or IGST amount for free.",
+  title: "GST Calculator India (2026–27) – Add or Remove GST Online Free",
+  description: "Free GST calculator for India & freelancers. Add or remove GST (Reverse GST) across 5%, 12%, 18%, 28% slabs with instant CGST, SGST & IGST breakup.",
   path: "/gst-calculator",
   keywords: [
     "how to remove gst from price",

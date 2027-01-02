@@ -102,7 +102,7 @@ export function PrivacyPolicy() {
         <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Effective Date" at the top. You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
 
         <h2 style={h2Style}>8. Contact Us</h2>
-        <p>For any privacy-related inquiries, data deletion requests, or questions regarding our data processing practices, please <Link href="/contact" style={{ color: "#a78bfa", textDecoration: "none" }}>contact our Data Protection Officer</Link> at: <strong style={{ color: "#a78bfa" }}>support@karotools.in</strong></p>
+        <p>For any privacy-related inquiries, data deletion requests, or questions regarding our data processing practices, please <Link href="/contact" style={{ color: "#a78bfa", textDecoration: "none" }}>contact our Data Protection Officer</Link> at: <strong style={{ color: "#a78bfa" }}>daxpatel093@gmail.com</strong></p>
         <SchemaScript schema={generateBreadcrumbSchema([{name: "Home", url: "https://karotools.in"}, {name: "Privacy Policy", url: "https://karotools.in/privacy-policy"}])} />
         <SchemaScript schema={generateOrganizationSchema()} />
       </div>
@@ -183,8 +183,8 @@ export function ContactUs() {
     }
     const subject = encodeURIComponent(`[KaroTools ${topic}] Inquiry from ${name.trim()}`);
     const body = encodeURIComponent(`Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic}\n\n${message.trim()}`);
-    window.location.href = `mailto:support@karotools.in?subject=${subject}&body=${body}`;
-    setStatus({ type: "success", text: "Opening your email client with your inquiry pre-filled. You can also write directly to support@karotools.in." });
+    window.location.href = `mailto:daxpatel093@gmail.com?subject=${subject}&body=${body}`;
+    setStatus({ type: "success", text: "Opening your email client with your inquiry pre-filled. You can also write directly to daxpatel093@gmail.com." });
   };
 
   return (
@@ -230,13 +230,13 @@ export function ContactUs() {
         <div style={{ background: "rgba(124,58,237,0.05)", border: "1px solid rgba(124,58,237,0.2)", borderRadius: "16px", padding: "32px", display: "flex", flexDirection: "column", gap: "24px", marginBottom: "48px" }}>
           <div>
             <span style={{ display: "block", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-secondary)", fontWeight: "700", marginBottom: "8px" }}>General Support & Inquiries</span>
-            <a href="mailto:support@karotools.in" style={{ fontSize: "20px", fontWeight: "700", color: "#a78bfa", textDecoration: "none" }}>support@karotools.in</a>
+            <a href="mailto:daxpatel093@gmail.com" style={{ fontSize: "20px", fontWeight: "700", color: "#a78bfa", textDecoration: "none" }}>daxpatel093@gmail.com</a>
             <p style={{ color: "var(--text-secondary)", fontSize: "14px", marginTop: "8px" }}>For tool assistance, feature requests, or reporting calculation discrepancies. We value user feedback as it directly shapes our product roadmap.</p>
           </div>
           
           <div>
             <span style={{ display: "block", fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--text-secondary)", fontWeight: "700", marginBottom: "8px" }}>Partnerships & Media</span>
-            <a href="mailto:partner@karotools.in" style={{ fontSize: "16px", fontWeight: "600", color: "#a78bfa", textDecoration: "none" }}>partner@karotools.in</a>
+            <a href="mailto:daxpatel093@gmail.com" style={{ fontSize: "16px", fontWeight: "600", color: "#a78bfa", textDecoration: "none" }}>daxpatel093@gmail.com</a>
             <p style={{ color: "var(--text-secondary)", fontSize: "14px", marginTop: "8px" }}>For press inquiries, brand collaborations, advertising opportunities, and API access requests.</p>
           </div>
 
